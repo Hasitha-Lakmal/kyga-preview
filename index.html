@@ -704,19 +704,15 @@
       }
 
       function renderHeroShelf() {
-        const picks = moodPicks(activeMood);
-        const floats = ['float-1', 'float-2', 'float-3'];
-        return picks.map((p, idx) => `
-          <div class="spring-in flex-1 min-w-0 max-w-[34%] flex flex-col items-center group ${idx === 1 ? 'z-20' : 'z-10'}" style="animation-delay:${idx * 90}ms">
-            <a href="#/product/${p.id}" class="${floats[idx]} flex flex-col items-center w-full">
-              ${bottleSvg(p, null, idx === 1 ? 'h-44 sm:h-64 md:h-72 w-auto max-w-full drop-shadow-2xl transition-transform duration-300 group-hover:scale-105' : 'h-32 sm:h-48 md:h-52 w-auto max-w-full drop-shadow-xl transition-transform duration-300 group-hover:scale-105')}
-              <div class="mt-3 glass-panel px-3 py-1.5 rounded-2xl shadow-glass flex flex-col items-center text-center leading-tight max-w-full group-hover:border-sakura/50 transition">
-                <span class="text-[11px] sm:text-xs font-bold text-obsidian truncate max-w-full">${esc(p.brand)}</span>
-                <span class="text-[11px] sm:text-xs font-extrabold text-sakura">${rs(p.price)}</span>
-              </div>
-            </a>
-          </div>
-        `).join('');
+        return moodPicks(activeMood).map((p, idx) => `
+          <a href="#/product/${p.id}" class="spring-in shrink-0 flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-2xl bg-white/85 backdrop-blur border border-white shadow-glass hover:border-sakura/50 hover:-translate-y-0.5 transition" style="animation-delay:${idx * 90}ms">
+            ${bottleSvg(p, null, 'h-12 w-auto')}
+            <span class="flex flex-col leading-tight min-w-0">
+              <span class="text-[10px] uppercase tracking-wider font-bold text-slatecool">${esc(p.brand)}</span>
+              <span class="text-xs font-bold text-obsidian max-w-[118px] truncate">${esc(p.name)}</span>
+              <span class="text-xs font-extrabold text-sakura">${rs(p.price)}</span>
+            </span>
+          </a>`).join('');
       }
 
       function setMood(m) {
@@ -740,6 +736,7 @@
         }
         if ($('#orb-1')) $('#orb-1').style.background = md.primary;
         if ($('#orb-2')) $('#orb-2').style.background = md.soft;
+        if ($('#hero-tint')) $('#hero-tint').style.background = `radial-gradient(60% 70% at 80% 40%, ${md.glow}, transparent 70%)`;
         if ($('#hero-shelf')) $('#hero-shelf').innerHTML = renderHeroShelf();
       }
 
@@ -753,6 +750,94 @@
         new MutationObserver(() => { const v = $('#hero-video'); if (v && !v.paused) { v.pause(); const b = $('#hero-pause'); if (b) b.textContent = '▶'; } })
           .observe(document.body, { childList: true, subtree: true });
       }
+
+      /* --- Brand banner slider --- */
+      const BRAND_SLIDES = [
+        { brand: 'Round Lab', img: 'media/b8076212.jpg', tint: '#E3F2EF', accent: '#0F766E', line: 'Dokdo deep-sea water and pine cica for calm, balanced skin every day.' },
+        { brand: 'Beauty of Joseon', img: 'media/b6543552.jpg', tint: '#FFF4D6', accent: '#A16207', line: 'Hanbang heritage, modern glow. Rice, ginseng and the sunscreen everyone talks about.' },
+        { brand: 'COSRX', img: 'media/b6543329.jpg', tint: '#FBE6EC', accent: '#BE185D', line: 'Home of the snail mucin icon. Simple formulas that simply work.' },
+        { brand: 'Skin1004', img: 'media/b9774785.jpg', tint: '#FDE8EE', accent: '#D12655', line: 'Madagascar centella for sensitive skin that wants to look glass-clear.' }
+      ];
+      let bsIndex = 0, bsTimer = null, bsHold = false;
+
+      function brandSlidesHtml() {
+        return BRAND_SLIDES.map((b, i) => {
+          const items = PRODUCTS.filter(p => p.brand === b.brand).slice(0, 3);
+          return `
+          <div data-bs-slide="${i}" class="col-start-1 row-start-1 rounded-[32px] overflow-hidden grid grid-cols-1 md:grid-cols-12 transition-all duration-700 ${i === 0 ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-6 pointer-events-none'}" style="background:${b.tint}" ${i === 0 ? '' : 'aria-hidden="true"'}>
+            <div class="md:col-span-7 order-2 md:order-1 p-6 sm:p-10 flex flex-col justify-center">
+              <span class="text-[11px] uppercase tracking-[0.22em] font-bold mb-2" style="color:${b.accent}">Brand of the week</span>
+              <h3 class="font-display text-4xl sm:text-5xl font-extrabold text-obsidian leading-none">${esc(b.brand)}</h3>
+              <p class="text-sm text-obsidian/70 mt-3 max-w-md leading-relaxed">${esc(b.line)}</p>
+              <div class="flex gap-3 mt-6 overflow-x-auto pb-1">
+                ${items.map(p => `
+                  <a href="#/product/${p.id}" class="shrink-0 w-32 sm:w-36 rounded-2xl bg-white/80 backdrop-blur p-3 border border-white hover:-translate-y-1 hover:shadow-card transition flex flex-col items-center text-center">
+                    ${bottleSvg(p, null, 'h-20 w-auto')}
+                    <span class="text-[11px] font-semibold text-obsidian mt-2 line-clamp-2 leading-snug">${esc(p.name)}</span>
+                    <span class="text-xs font-extrabold mt-1" style="color:${b.accent}">${rs(p.price)}</span>
+                  </a>`).join('')}
+              </div>
+              <div class="mt-6"><a href="#/shop?brand=${encodeURIComponent(b.brand)}" class="inline-block px-6 py-3 rounded-full text-white text-sm font-bold transition hover:opacity-90" style="background:${b.accent}">Shop ${esc(b.brand)} →</a></div>
+            </div>
+            <div class="md:col-span-5 order-1 md:order-2 relative h-56 sm:h-72 md:h-auto md:min-h-[420px]">
+              <img src="${b.img}" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover object-[center_30%]">
+              <div class="absolute inset-0 md:bg-gradient-to-r bg-gradient-to-t from-[color:var(--t)] to-transparent to-40%" style="--t:${b.tint}"></div>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      function bsShow(i) {
+        const n = BRAND_SLIDES.length;
+        bsIndex = (i + n) % n;
+        $$('[data-bs-slide]').forEach(el => {
+          const on = +el.dataset.bsSlide === bsIndex;
+          el.classList.toggle('opacity-100', on); el.classList.toggle('translate-x-0', on);
+          el.classList.toggle('opacity-0', !on); el.classList.toggle('translate-x-6', !on); el.classList.toggle('pointer-events-none', !on);
+          if (on) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true');
+        });
+        $$('[data-bs-dot]').forEach(d => {
+          const on = +d.dataset.bsDot === bsIndex;
+          d.classList.toggle('w-8', on); d.classList.toggle('bg-sakura', on);
+          d.classList.toggle('w-2', !on); d.classList.toggle('bg-hairline', !on);
+        });
+      }
+
+      function initBrandSlider() {
+        clearInterval(bsTimer);
+        const wrap = $('#bs-wrap'); if (!wrap) return;
+        bsIndex = 0;
+        bsTimer = setInterval(() => { if (!bsHold && !document.hidden && $('#bs-wrap')) bsShow(bsIndex + 1); }, 5500);
+        wrap.addEventListener('mouseenter', () => { bsHold = true; });
+        wrap.addEventListener('mouseleave', () => { bsHold = false; });
+        let x0 = null;
+        wrap.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; bsHold = true; }, { passive: true });
+        wrap.addEventListener('touchend', e => {
+          bsHold = false;
+          if (x0 === null) return;
+          const dx = e.changedTouches[0].clientX - x0; x0 = null;
+          if (Math.abs(dx) > 40) bsShow(bsIndex + (dx < 0 ? 1 : -1));
+        });
+      }
+
+      function initHeroMotion() {
+        const sec = $('#hero-sec'), v = $('#hero-video');
+        if (!sec || !v || !window.matchMedia('(hover: hover)').matches) return;
+        sec.addEventListener('mousemove', e => {
+          const r = sec.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width - 0.5) * -18;
+          const y = ((e.clientY - r.top) / r.height - 0.5) * -12;
+          v.style.transform = `scale(1.06) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+        });
+        sec.addEventListener('mouseleave', () => { v.style.transform = 'scale(1.06)'; });
+      }
+
+      document.addEventListener('click', e => {
+        const go = e.target.closest('[data-bs-go]');
+        if (go) { bsShow(bsIndex + +go.dataset.bsGo); return; }
+        const dot = e.target.closest('[data-bs-dot]');
+        if (dot) bsShow(+dot.dataset.bsDot);
+      });
 
       function startHeroCycle() {
         clearInterval(heroTimer);
@@ -1003,14 +1088,15 @@
 
         $('#app').innerHTML = `
         <!-- 1. Full-width Video Hero -->
-        <section class="relative overflow-hidden bg-[#E9DCCB] min-h-[780px] sm:min-h-[720px] lg:min-h-[86vh] flex items-end lg:items-center">
+        <section id="hero-sec" class="relative overflow-hidden bg-[#E9DCCB] min-h-[780px] sm:min-h-[720px] lg:min-h-[86vh] flex items-end lg:items-center">
           <video id="hero-video" class="absolute inset-x-0 top-0 w-full h-[52%] lg:inset-0 lg:h-full object-cover object-[86%_center] lg:object-center"
             src="${innerWidth < 640 ? 'media/hero_sm.mp4' : 'media/hero.mp4'}" poster="media/hero.jpg"
-            autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+            autoplay muted loop playsinline preload="auto" aria-hidden="true" style="transform:scale(1.06);transition:transform .6s ease-out"></video>
+          <div id="hero-tint" class="absolute inset-0 pointer-events-none transition-[background] duration-700" style="background:radial-gradient(60% 70% at 80% 40%, ${md.glow}, transparent 70%)"></div>
           <div class="absolute inset-0 bg-gradient-to-t from-white from-45% via-white/70 via-60% to-transparent to-80% lg:from-0% lg:via-50% lg:to-100% bg-gradient-to-r lg:from-white/90 lg:via-white/55 lg:to-transparent pointer-events-none"></div>
 
           <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10 pt-72 lg:py-24">
-            <div class="max-w-xl">
+            <div class="max-w-xl lg:max-w-2xl">
               <span id="mood-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-[0.18em] font-bold mb-5 transition-colors duration-500" style="background:${md.soft}; color:${md.primary}">${md.tag}</span>
               <h1 class="font-display text-[44px] sm:text-6xl lg:text-[72px] font-extrabold text-obsidian leading-[1.02]">
                 Seoul Glass Skin, <span class="text-sakura">Matched</span> to You.
@@ -1032,11 +1118,34 @@
                 <a id="mood-cta" href="#/shop?mood=${activeMood}" class="px-7 py-3.5 rounded-full bg-sakura text-white text-sm font-bold hover:bg-sakuraDark transition shadow-sakura">Shop ${md.n} Skin Edit</a>
                 <a href="#/routine" class="px-7 py-3.5 rounded-full bg-white/90 backdrop-blur border border-hairline text-obsidian text-sm font-bold hover:border-obsidian transition">5-Step Routine</a>
               </div>
+
+              <p class="text-[11px] uppercase tracking-[0.18em] font-bold text-obsidian/50 mt-8 mb-3">Picked for your skin</p>
+              <div id="hero-shelf" class="flex gap-2.5 sm:gap-3 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0">${renderHeroShelf()}</div>
             </div>
           </div>
 
           <button id="hero-pause" type="button" aria-label="Pause the background video"
             class="absolute z-20 right-4 bottom-4 sm:right-6 sm:bottom-6 w-10 h-10 rounded-full bg-white/80 backdrop-blur border border-white text-obsidian text-sm font-bold shadow-glass hover:bg-white transition">❚❚</button>
+        </section>
+
+        <!-- 1b. Brand Banner Slider -->
+        <section class="px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-4 bg-white">
+          <div class="max-w-7xl mx-auto">
+            <div class="flex items-end justify-between mb-5">
+              <div>
+                <span class="text-xs uppercase tracking-[0.2em] text-sakura font-bold block mb-1">Brand Spotlight</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-obsidian">Loved Korean Brands</h2>
+              </div>
+              <div class="hidden sm:flex gap-2">
+                <button type="button" data-bs-go="-1" aria-label="Previous brand" class="w-10 h-10 rounded-full border border-hairline bg-white hover:border-obsidian transition font-bold">‹</button>
+                <button type="button" data-bs-go="1" aria-label="Next brand" class="w-10 h-10 rounded-full border border-hairline bg-white hover:border-obsidian transition font-bold">›</button>
+              </div>
+            </div>
+            <div id="bs-wrap" class="grid">${brandSlidesHtml()}</div>
+            <div class="flex justify-center gap-2 mt-5" id="bs-dots">
+              ${BRAND_SLIDES.map((b, i) => `<button type="button" data-bs-dot="${i}" aria-label="${esc(b.brand)}" class="h-2 rounded-full transition-all duration-300 ${i === 0 ? 'w-8 bg-sakura' : 'w-2 bg-hairline'}"></button>`).join('')}
+            </div>
+          </div>
         </section>
 
         <!-- 2. Glass Brand Marquee -->
@@ -1146,6 +1255,8 @@
         }
 
         startHeroCycle();
+        initBrandSlider();
+        initHeroMotion();
         initObservers();
       }
 
@@ -1623,7 +1734,7 @@
       function go(h) { location.hash = h; }
       function router() {
         const [path, qs] = (location.hash || '#/').slice(1).split('?'), q = new URLSearchParams(qs || ''), parts = path.split('/').filter(Boolean);
-        clearInterval(heroTimer); closeAll();
+        clearInterval(heroTimer); clearInterval(bsTimer); closeAll();
         ({ shop:()=>pageShop(q), product:()=>pageProduct(parts[1]), checkout:pageCheckout, track:()=>pageTrack(parts[1]&&decodeURIComponent(parts[1])), wholesale:pageWholesale, routine:pageRoutine, authentic:pageAuth }[parts[0]] || pageHome)();
         $$('#desktop-nav a').forEach(a => { const on = a.getAttribute('href') === location.hash; a.classList.toggle('bg-sakura/10', on); a.classList.toggle('text-sakura', on); });
         if (!(parts[0] === 'shop' && q.get('q'))) scrollTo({ top: 0, behavior: 'instant' });

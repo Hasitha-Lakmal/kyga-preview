@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KYGA Skin Lab — Seoul Glass-Skin K-Beauty Boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0D0F14',
+            midnight: '#0B0D12',
+            slatecool: '#5E6675',
+            alabaster: '#F7F8FA',
+            sakura: '#EC3B6B',
+            sakuraDark: '#D12655',
+            hairline: '#E6E9EF',
+          },
+          fontFamily: {
+            display: ['Outfit', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            glass: '0 20px 50px -15px rgba(13, 15, 20, 0.08)',
+            sakura: '0 14px 32px -10px rgba(236, 59, 107, 0.35)',
+            card: '0 16px 38px -14px rgba(13, 15, 20, 0.07)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --mood-primary: #14B8A6;
+      --mood-soft: #CCFBF1;
+    }
+    body {
+      background-color: #FFFFFF;
+      color: #0D0F14;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Outfit', system-ui, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    /* Glassmorphism Surfaces */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+    .dark-glass {
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Aurora Morphing Orbs */
+    @keyframes orbFloatA {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(24px, -18px) scale(1.08); }
+    }
+    @keyframes orbFloatB {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-20px, 20px) scale(1.12); }
+    }
+    .aurora-orb-1 { animation: orbFloatA 9s ease-in-out infinite; }
+    .aurora-orb-2 { animation: orbFloatB 11s ease-in-out infinite; }
+
+    /* Hero Floating Bottles & Droplets */
+    @keyframes floatBottle1 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-11px); }
+    }
+    @keyframes floatBottle2 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+    }
+    @keyframes floatBottle3 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes springPop {
+      0% { opacity: 0; transform: translateY(22px) scale(0.92); }
+      65% { opacity: 1; transform: translateY(-4px) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes dropletDrift {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.65; }
+      50% { transform: translateY(-16px) scale(1.15); opacity: 0.95; }
+    }
+    .float-1 { animation: floatBottle1 5.2s ease-in-out infinite; }
+    .float-2 { animation: floatBottle2 6.0s ease-in-out infinite 0.4s; }
+    .float-3 { animation: floatBottle3 5.5s ease-in-out infinite 0.9s; }
+    .spring-in { animation: springPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .droplet { animation: dropletDrift 4.8s ease-in-out infinite; }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Infinite Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* 3D Tilt Product Card & Sheen */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      will-change: transform;
+    }
+    .tilt-card:hover {
+      box-shadow: 0 22px 44px -16px rgba(236, 59, 107, 0.18), 0 8px 20px -10px rgba(13, 15, 20, 0.08);
+      border-color: rgba(236, 59, 107, 0.35);
+    }
+
+    /* Micro-Interaction Animations */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.38); }
+      75% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    @keyframes badgeBounce {
+      0%, 100% { transform: scale(1); }
+      35% { transform: scale(1.45); }
+      70% { transform: scale(0.9); }
+    }
+    .heart-pop { animation: heartPop 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+    .badge-bounce { animation: badgeBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Routine Shimmer Celebration */
+    @keyframes shimmerSweep {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .shimmer-bar {
+      background: linear-gradient(110deg, #FFFFFF 25%, #FFF0F5 45%, #FFE2EC 50%, #FFF0F5 55%, #FFFFFF 75%);
+      background-size: 200% 100%;
+      animation: shimmerSweep 3.2s linear infinite;
+    }
+
+    /* Liquid Brushstroke Draw Animation */
+    @keyframes drawStroke {
+      from { stroke-dashoffset: 340; opacity: 0.4; }
+      to { stroke-dashoffset: 0; opacity: 0.95; }
+    }
+    .brush-stroke {
+      stroke-dasharray: 340;
+      stroke-dashoffset: 0;
+      animation: drawStroke 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Laser Scanner & Holographic Verified Card */
+    @keyframes laserScan {
+      0% { top: 0%; opacity: 0.2; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: 100%; opacity: 0.2; }
+    }
+    .laser-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #EC3B6B, #38BDF8, #EC3B6B, transparent);
+      box-shadow: 0 0 18px 3px rgba(236, 59, 107, 0.65);
+      animation: laserScan 0.7s ease-in-out forwards;
+    }
+    .holo-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(236,253,245,0.92) 45%, rgba(224,242,254,0.92) 75%, rgba(253,242,248,0.95) 100%);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      box-shadow: 0 14px 34px -10px rgba(16, 185, 129, 0.22);
+    }
+
+    /* Sold-out Shade Diagonal Slash */
+    .shade-oos::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 2.5px;
+      height: 118%;
+      background: #FFFFFF;
+      transform: rotate(45deg);
+      box-shadow: 0 0 3px rgba(13, 15, 20, 0.45);
+    }
+
+    /* Smooth Collapsible Filter Accordions */
+    .acc-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .acc-item.acc-open .acc-body {
+      grid-template-rows: 1fr;
+    }
+    .acc-inner {
+      overflow: hidden;
+    }
+    .acc-chev {
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .acc-item.acc-open .acc-chev {
+      transform: rotate(180deg);
+    }
+
+    /* Custom Range Input & Hidden Scrollbar */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 5px;
+      border-radius: 999px;
+      background: #E6E9EF;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #EC3B6B;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(236, 59, 107, 0.4);
+      cursor: pointer;
+    }
+
+    /* Phones: 16px inputs stop iOS zooming in; blurred orbs stay still so scrolling stays smooth */
+    @media (max-width: 640px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
+    @media (max-width: 1023px) {
+      .aurora-orb-1, .aurora-orb-2 { animation: none !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb-1, .aurora-orb-2, .float-1, .float-2, .float-3, .marquee-track, .droplet, .shimmer-bar { animation: none !important; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="selection:bg-sakura/15 selection:text-sakura">
+
+  <!-- Sleek Prototype Banner -->
+  <div class="bg-midnight text-white/85 text-[11px] sm:text-xs py-2 px-4 text-center tracking-wide border-b border-white/10">
+    <span class="text-sakura font-semibold">KYGA Prototype</span>
+    <span class="mx-2 opacity-40">•</span>
+    <span>Sample products, LKR prices &amp; batch codes. Islandwide COD &amp; Free delivery over Rs 10,000.</span>
+  </div>
+
+  <!-- Sticky Frosted Glass Header -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-hairline/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <button id="burger" class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center hover:bg-alabaster text-obsidian transition" aria-label="Open menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <!-- Logo -->
+      <a href="#/" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-2xl bg-sakura/10 border border-sakura/25 flex items-center justify-center group-hover:bg-sakura group-hover:border-sakura transition-colors">
+          <span class="w-2.5 h-2.5 rounded-full bg-sakura group-hover:bg-white transition-colors"></span>
+        </span>
+        <div class="leading-none">
+          <span class="font-display text-xl sm:text-2xl font-extrabold tracking-tight text-obsidian block">KYGA</span>
+          <span class="text-[9px] uppercase tracking-[0.26em] text-slatecool font-semibold block">Skin Lab</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1 text-[13px] font-semibold text-obsidian/80"></nav>
+
+      <!-- Right Icons -->
+      <div class="flex items-center gap-1">
+        <button id="search-toggle" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-alabaster text-obsidian transition" aria-label="Search">
+          <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <a href="#/track" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-alabaster text-obsidian transition" aria-label="Track order" title="Track order">
+          <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+        </a>
+        <a href="#/shop?wish=1" class="relative w-10 h-10 rounded-full flex items-center justify-center hover:bg-alabaster text-obsidian transition" aria-label="Wishlist" title="Wishlist">
+          <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          <span id="wish-badge" hidden class="absolute top-1 right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-sakura text-white text-[10px] font-bold flex items-center justify-center"></span>
+        </a>
+        <button id="bag-toggle" class="relative w-10 h-10 rounded-full flex items-center justify-center hover:bg-alabaster text-obsidian transition" aria-label="Shopping bag" title="Shopping bag">
+          <svg class="w-[19px] h-[19px]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path stroke-linecap="round" d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span id="bag-badge" hidden class="absolute top-1 right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-sakura text-white text-[10px] font-bold flex items-center justify-center"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Search Dropdown -->
+    <div id="search-bar" class="hidden border-t border-hairline bg-white/95">
+      <div class="max-w-3xl mx-auto px-4 py-3 relative flex items-center">
+        <svg class="w-4 h-4 text-slatecool absolute left-8 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" type="search" placeholder="Search product, brand, or active (e.g. cica, snail, COSRX, rice)..." autocomplete="off"
+          class="w-full h-11 pl-11 pr-4 rounded-full bg-alabaster border border-hairline text-sm text-obsidian placeholder:text-slatecool/70 focus:outline-none focus:border-sakura transition" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <aside id="mobile-nav" class="fixed inset-y-0 left-0 w-80 max-w-[85vw] bg-white z-50 -translate-x-full transition-transform duration-300 ease-out shadow-2xl flex flex-col"></aside>
+
+  <!-- Main SPA View -->
+  <main id="app" class="min-h-[70vh]"></main>
+
+  <!-- Midnight Obsidian Footer -->
+  <footer class="bg-midnight text-white/75 pt-16 pb-10 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="lg:col-span-4">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-8 h-8 rounded-xl bg-sakura flex items-center justify-center">
+              <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+            </span>
+            <span class="font-display text-2xl font-bold text-white tracking-tight">KYGA Skin Lab</span>
+          </div>
+          <p class="text-sm text-white/60 leading-relaxed max-w-xs">
+            Authentic Korean skincare and makeup chosen for Sri Lankan skin types, delivered islandwide with live stock from our store.
+          </p>
+        </div>
+        <div class="lg:col-span-2">
+          <h4 class="text-xs uppercase tracking-[0.18em] text-sakura font-bold mb-4">Shop</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#/shop?cat=skin" class="hover:text-white transition">Skincare</a></li>
+            <li><a href="#/shop?cat=makeup" class="hover:text-white transition">Makeup</a></li>
+            <li><a href="#/shop?cat=body" class="hover:text-white transition">Hair &amp; Body</a></li>
+            <li><a href="#/routine" class="hover:text-white transition">Routine Builder</a></li>
+            <li><a href="#/shop?sale=1" class="hover:text-white transition">Offers</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2">
+          <h4 class="text-xs uppercase tracking-[0.18em] text-sakura font-bold mb-4">Client Care</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#/track" class="hover:text-white transition">Track My Order</a></li>
+            <li><a href="#/authentic" class="hover:text-white transition">Batch Scanner</a></li>
+            <li><a href="#/wholesale" class="hover:text-white transition">Wholesale</a></li>
+            <li><a href="#/shop?wish=1" class="hover:text-white transition">Wishlist</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-4">
+          <h4 class="text-xs uppercase tracking-[0.18em] text-sakura font-bold mb-3">Restock Drops on WhatsApp</h4>
+          <p class="text-sm text-white/60 mb-4">One message when a new shipment from Korea lands.</p>
+          <div class="flex gap-2">
+            <input id="footer-phone" type="tel" inputmode="tel" placeholder="07X XXX XXXX"
+              class="flex-1 h-11 px-4 rounded-full bg-white/10 border border-white/15 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-sakura transition" />
+            <button id="footer-join" class="h-11 px-6 rounded-full bg-sakura text-white text-xs font-bold uppercase tracking-wider hover:bg-sakuraDark transition shrink-0">Join</button>
+          </div>
+        </div>
+      </div>
+      <div class="pt-7 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/45">
+        <span>© 2026 KYGA (Pvt) Ltd · Sri Lanka · Design Prototype</span>
+        <span>Cash on Delivery · Bank Transfer · 1–3 Day Islandwide Courier</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Concierge -->
+  <button id="wa-float" aria-label="Chat on WhatsApp"
+    class="fixed right-5 bottom-5 z-40 w-14 h-14 rounded-full bg-[#16A34A] text-white shadow-lg shadow-[#16A34A]/35 flex items-center justify-center hover:scale-110 active:scale-95 transition">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+  </button>
+
+  <!-- Overlay, Bag Drawer, Quick View Modal, Toast -->
+  <div id="overlay" class="fixed inset-0 bg-midnight/45 backdrop-blur-[3px] z-40 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+  <aside id="bag-drawer" aria-label="Shopping Bag" class="fixed inset-y-0 right-0 w-[420px] max-w-full bg-white z-50 translate-x-full transition-transform duration-300 ease-out shadow-2xl flex flex-col"></aside>
+  <div id="qv-modal" role="dialog" aria-modal="true" class="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-[46%] opacity-0 pointer-events-none z-50 bg-white rounded-3xl w-[min(900px,94vw)] max-h-[90vh] overflow-y-auto shadow-2xl border border-hairline transition-all duration-300"></div>
+  <div id="toast" role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-8 opacity-0 pointer-events-none z-[60] bg-obsidian text-white px-5 py-3 rounded-full text-xs sm:text-sm font-semibold shadow-2xl transition-all duration-300 max-w-[90vw] text-center"></div>
+
+  <script>
+    (() => {
+      /* =========================================================================
+         1. DATA: 15 KYGA Products, Dynamic Skin Moods, Ingredients & Districts
+      ========================================================================= */
+      const MOODS = {
+        sensitive: {
+          n: 'Sensitive', tag: 'Calming Cica Teal',
+          t: 'Redness, stinging, or reactive barrier. Minimalist Korean cica & heartleaf layers to restore instant calm.',
+          primary: '#14B8A6', soft: '#CCFBF1', glow: 'rgba(20, 184, 166, 0.22)'
+        },
+        oily: {
+          n: 'Oily', tag: 'Fresh Dewy Mint',
+          t: 'Midday shine and congested pores. Weightless oil-free hydration and gentle acids that clarify without stripping.',
+          primary: '#10B981', soft: '#D1FAE5', glow: 'rgba(16, 185, 129, 0.22)'
+        },
+        dry: {
+          n: 'Dry', tag: 'Hydro Glacier Blue',
+          t: 'Tightness after cleansing and flaky patches. Deep multi-molecular water layers sealed with barrier cream.',
+          primary: '#3B82F6', soft: '#DBEAFE', glow: 'rgba(59, 130, 246, 0.22)'
+        },
+        dull: {
+          n: 'Dull', tag: 'Radiant Peach Gold',
+          t: 'Tired, uneven tone. Fermented rice, arbutin, and daily SPF50+ for luminous, translucent Seoul glass skin.',
+          primary: '#F59E0B', soft: '#FEF3C7', glow: 'rgba(245, 158, 11, 0.22)'
+        }
+      };
+
+      const INGS = {
+        cica:       { n: 'Cica',            d: 'Centella asiatica calms redness and helps the skin barrier repair.', bg: '#ECFDF5', accent: '#047857', bubble: '#34D399' },
+        snail:      { n: 'Snail Mucin',     d: 'Bouncy hydration that helps fade marks and smooth uneven texture.',   bg: '#F8FAFC', accent: '#334155', bubble: '#94A3B8' },
+        rice:       { n: 'Rice',            d: 'Brightens dull skin and evens tone without irritation.',             bg: '#FFFBEB', accent: '#B45309', bubble: '#FBBF24' },
+        hyaluronic: { n: 'Hyaluronic Acid', d: 'Holds water in the skin for plump, dewy glass-skin hydration.',      bg: '#EFF6FF', accent: '#1D4ED8', bubble: '#60A5FA' },
+        heartleaf:  { n: 'Heartleaf',       d: 'Houttuynia soothes and controls oil on sensitive, acne-prone skin.', bg: '#F0FDF4', accent: '#15803D', bubble: '#4ADE80' },
+        aha:        { n: 'AHA BHA',         d: 'Gentle acids clear pores and lift dead skin for smoother texture.',  bg: '#FFF1F2', accent: '#BE123C', bubble: '#FB7185' },
+        collagen:   { n: 'Collagen',        d: 'Firming care for skin that looks tired or less bouncy.',             bg: '#FDF2F8', accent: '#9D174D', bubble: '#F472B6' }
+      };
+
+      const STEPS = [['cleanse','Cleanse'], ['tone','Tone'], ['treat','Treat'], ['moist','Moisturise'], ['protect','Protect']];
+      const CATS = { skin: 'Skincare', makeup: 'Makeup', body: 'Hair & Body' };
+      const SKIN_TONES = [
+        { n: 'Fair',         hex: '#F3D8C5' },
+        { n: 'Light-Medium', hex: '#DFB495' },
+        { n: 'Medium-Tan',   hex: '#BC8863' },
+        { n: 'Deep',         hex: '#7F5036' }
+      ];
+
+      const PRODUCTS = [
+        { id:1,  name:'Pine Calming Cica Ampoule 30ml',              brand:'Round Lab',        cat:'skin',   step:'treat',   ing:['cica'],               mood:['sensitive','oily'],              price:5450, label:6200, stock:12, col:'#6EE7B7', shape:'dropper', isNew:1 },
+        { id:2,  name:'W Collagen Firming Cream 50ml',               brand:'BBLAB',            cat:'skin',   step:'moist',   ing:['collagen'],           mood:['dry','dull'],                    price:6750, label:6750, stock:3,  col:'#F9A8D4', shape:'jar',     isNew:1 },
+        { id:3,  name:'Advanced Snail 96 Mucin Power Essence 100ml', brand:'COSRX',            cat:'skin',   step:'treat',   ing:['snail','hyaluronic'], mood:['dry','dull'],                    price:5600, label:6400, stock:40, col:'#CBD5E1', shape:'bottle' },
+        { id:4,  name:'Heartleaf 77% Soothing Toner 250ml',          brand:'Anua',             cat:'skin',   step:'tone',    ing:['heartleaf'],          mood:['sensitive','oily'],              price:6200, label:6200, stock:0,  col:'#86EFAC', shape:'tall' },
+        { id:5,  name:'Relief Sun Rice + Probiotics SPF50+ 50ml',    brand:'Beauty of Joseon', cat:'skin',   step:'protect', ing:['rice'],               mood:['oily','dry','sensitive','dull'], price:4350, label:4950, stock:25, col:'#FDE68A', shape:'tube' },
+        { id:6,  name:'AHA BHA PHA 30 Days Miracle Toner 150ml',     brand:'Some By Mi',       cat:'skin',   step:'tone',    ing:['aha'],                mood:['oily'],                          price:4600, label:4600, stock:8,  col:'#5EEAD4', shape:'tall' },
+        { id:7,  name:'Glow Deep Serum Rice + Arbutin 30ml',         brand:'Beauty of Joseon', cat:'skin',   step:'treat',   ing:['rice'],               mood:['dull'],                          price:4950, label:5500, stock:15, col:'#FCD34D', shape:'dropper', isNew:1 },
+        { id:8,  name:'Dive-In Low Molecular Hyaluronic Serum 50ml', brand:'Torriden',         cat:'skin',   step:'treat',   ing:['hyaluronic'],         mood:['dry','sensitive'],               price:5900, label:5900, stock:20, col:'#93C5FD', shape:'dropper' },
+        { id:13, name:'1025 Dokdo Cleanser 150ml',                   brand:'Round Lab',        cat:'skin',   step:'cleanse', ing:['hyaluronic'],         mood:['dry','sensitive','dull'],        price:3900, label:3900, stock:18, col:'#BFDBFE', shape:'tube',    isNew:1 },
+        { id:14, name:'Low pH Good Morning Gel Cleanser 150ml',      brand:'COSRX',            cat:'skin',   step:'cleanse', ing:['aha'],                mood:['oily'],                          price:3200, label:3600, stock:22, col:'#A7F3D0', shape:'tube' },
+        { id:15, name:'Centella Soothing Cream 75ml',                brand:'Skin1004',         cat:'skin',   step:'moist',   ing:['cica'],               mood:['sensitive','oily'],              price:5100, label:5100, stock:9,  col:'#99F6E4', shape:'jar' },
+        { id:9,  name:'Ink Velvet Lip Tint',                         brand:'Peripera',         cat:'makeup', step:null,      ing:[],                     mood:[],                                price:2850, label:3200, stock:0,  col:'#EC3B6B', shape:'lip',     isNew:1,
+          shades:[
+            {n:'01 Good Brick', h:'#9C3B33', s:6},
+            {n:'03 Red Only',   h:'#B3202F', s:0},
+            {n:'17 Rosy Nude',  h:'#C9767A', s:4},
+            {n:'24 Milky Rose', h:'#D58A98', s:2},
+            {n:'29 Cocoa Nude', h:'#94584D', s:9}
+          ]
+        },
+        { id:10, name:'Cover Perfection Tip Concealer',              brand:'The Saem',         cat:'makeup', step:null,      ing:[],                     mood:[],                                price:2400, label:2400, stock:0,  col:'#E2BF9F', shape:'stick',
+          shades:[
+            {n:'0.5 Ice Beige',     h:'#F1D6BD', s:5},
+            {n:'01 Clear Beige',    h:'#E8C4A2', s:11},
+            {n:'1.5 Natural Beige', h:'#DDB28D', s:7},
+            {n:'02 Rich Beige',     h:'#C99A72', s:0}
+          ]
+        },
+        { id:11, name:'Rosemary Root Enhancer Hair Oil 100ml',       brand:'Medicube',         cat:'body',   step:null,      ing:[],                     mood:[],                                price:6100, label:6800, stock:6,  col:'#FDBA74', shape:'bottle',  isNew:1 },
+        { id:12, name:'Centella Body Lotion 400ml',                  brand:'Skin1004',         cat:'body',   step:null,      ing:['cica'],               mood:['sensitive'],                     price:5200, label:5200, stock:14, col:'#A7F3D0', shape:'pump' }
+      ];
+      PRODUCTS.forEach(p => { if (p.shades) p.stock = p.shades.reduce((a, s) => a + s.s, 0); });
+      const BRANDS = [...new Set(PRODUCTS.map(p => p.brand))];
+      const DISTRICTS = ['Colombo','Gampaha','Kalutara','Kandy','Matale','Nuwara Eliya','Galle','Matara','Hambantota','Jaffna','Kilinochchi','Mannar','Vavuniya','Mullaitivu','Batticaloa','Ampara','Trincomalee','Kurunegala','Puttalam','Anuradhapura','Polonnaruwa','Badulla','Monaragala','Ratnapura','Kegalle'];
+      const DELIVERY = 400, FREE_OVER = 10000, ROUTINE_OFF = 0.10;
+
+      /* =========================================================================
+         2. STATE & UTILITIES
+      ========================================================================= */
+      let cart = [], wish = new Set(), lastOrder = null, activeMood = 'sensitive';
+      let studio = { id: 9, sh: 0, tone: 2 };
+      let pdp = { id: 0, img: 0, sh: 0, qty: 1, tab: 0 };
+      let openFilters = new Set(['cat']);
+      let svgUid = 0, heroTimer = null;
+      const routine = {}; STEPS.forEach(([k]) => { routine[k] = { on: true, i: 0 }; });
+      const MOOD_SUBS = {
+        sensitive: 'Calms redness',
+        oily: 'Oil & pore control',
+        dry: 'Deep hydration',
+        dull: 'Brightens tone'
+      };
+      const CAT_ICONS = {
+        skin: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5c-3.5 4.2-6 7.4-6 10.7a6 6 0 1 0 12 0c0-3.3-2.5-6.5-6-10.7z"/></svg>`,
+        makeup: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>`,
+        body: `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5h6M10 5v3l-2.5 2.5A3 3 0 0 0 6.6 12.6V19a2 2 0 0 0 2 2h6.8a2 2 0 0 0 2-2v-6.4a3 3 0 0 0-.9-2.1L14 8V5"/></svg>`
+      };
+
+      const $ = s => document.querySelector(s);
+      const $$ = s => document.querySelectorAll(s);
+      const rs = n => 'Rs ' + Math.round(n).toLocaleString('en-LK');
+      const byId = id => PRODUCTS.find(p => p.id === +id);
+      const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+      const phoneOk = v => /^0?7\d{8}$/.test(v.replace(/[\s-]/g, ''));
+
+      /* =========================================================================
+         3. UPGRADED GLASS-REFLECTION SVG BOTTLE ART
+      ========================================================================= */
+      function bottleSvg(p, shadeHex, cls = '') {
+        const c = shadeHex || p.col;
+        const id = 'gl' + (++svgUid);
+        const brand = esc(p.brand.toUpperCase().slice(0, 12));
+        const cap = '#0D0F14';
+
+        const shapes = {
+          dropper: {
+            cap: `<rect x="44" y="5" width="12" height="21" rx="6" fill="${cap}"/><rect x="38" y="25" width="24" height="9" rx="2.5" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>`,
+            body: `<rect x="27" y="34" width="46" height="80" rx="13"/>`,
+            lab: [32, 58, 36, 36, 75]
+          },
+          jar: {
+            cap: `<rect x="17" y="42" width="66" height="15" rx="5.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>`,
+            body: `<rect x="14" y="57" width="72" height="57" rx="15"/>`,
+            lab: [24, 72, 52, 26, 86]
+          },
+          bottle: {
+            cap: `<rect x="39" y="10" width="22" height="19" rx="3.5" fill="${cap}"/>`,
+            body: `<path d="M31 29h38l5 12v65a9 9 0 0 1-9 9H35a9 9 0 0 1-9-9V41z"/>`,
+            lab: [32, 56, 36, 38, 75]
+          },
+          tall: {
+            cap: `<rect x="37" y="5" width="26" height="15" rx="3.5" fill="${cap}"/>`,
+            body: `<rect x="29" y="20" width="42" height="95" rx="11"/>`,
+            lab: [33, 46, 34, 42, 68]
+          },
+          tube: {
+            cap: `<rect x="35" y="96" width="30" height="19" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>`,
+            body: `<path d="M27 11h46l-5 85H32z"/>`,
+            lab: [34, 30, 32, 38, 50]
+          },
+          pump: {
+            cap: `<path d="M44 5h22v5H51v11h-7z" fill="${cap}"/><rect x="39" y="20" width="22" height="12" rx="2.5" fill="#FFFFFF" stroke="#E2E8F0"/>`,
+            body: `<rect x="25" y="32" width="50" height="83" rx="14"/>`,
+            lab: [30, 54, 40, 38, 74]
+          },
+          lip: {
+            cap: `<rect x="34" y="52" width="32" height="63" rx="9" fill="${cap}"/><rect x="38" y="70" width="24" height="22" rx="4" fill="${c}"/><text x="50" y="106" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="5.4" font-weight="700" letter-spacing="0.8" fill="#F8FAFC">${brand}</text>`,
+            body: `<rect x="38" y="9" width="24" height="45" rx="8"/>`,
+            lab: null
+          },
+          stick: {
+            cap: `<rect x="35" y="70" width="30" height="45" rx="5" fill="${cap}"/><text x="50" y="96" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="5.2" font-weight="700" letter-spacing="0.7" fill="#F8FAFC">${brand}</text>`,
+            body: `<path d="M39 10h22v61H39z"/>`,
+            lab: null
+          }
+        }[p.shape];
+
+        const fillBody = f => shapes.body.replace('/>', ` fill="${f}"/>`);
+        const label = shapes.lab
+          ? `<rect x="${shapes.lab[0]}" y="${shapes.lab[1]}" width="${shapes.lab[2]}" height="${shapes.lab[3]}" rx="4" fill="#FFFFFF" opacity="0.93"/>
+             <text x="50" y="${shapes.lab[4]+2}" text-anchor="middle" font-family="Outfit,sans-serif" font-size="5.6" font-weight="700" letter-spacing="0.5" fill="#0D0F14">${brand}</text>`
+          : '';
+
+        return `<svg viewBox="0 0 100 126" class="${cls}" aria-hidden="true">
+          <defs>
+            <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0.2">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+              <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+              <stop offset="68%" stop-color="#0D0F14" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#0D0F14" stop-opacity="0.16"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="50" cy="120" rx="28" ry="3.5" fill="#0D0F14" opacity="0.12"/>
+          ${fillBody(c)}
+          ${fillBody('url(#' + id + ')')}
+          ${shapes.cap}
+          ${label}
+        </svg>`;
+      }
+
+      /* =========================================================================
+         4. SCROLL REVEAL & 3D TILT ENGINE
+      ========================================================================= */
+      function initObservers() {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        $$('.reveal').forEach(el => io.observe(el));
+
+        // Subtle 3D tilt on product cards
+        $$('.tilt-card').forEach(card => {
+          card.addEventListener('mousemove', e => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = `perspective(700px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+      }
+
+      /* =========================================================================
+         5. NAVIGATION & PRODUCT CARD
+      ========================================================================= */
+      function renderNav() {
+        const links = [
+          ['#/shop', 'Shop All'],
+          ['#/shop?cat=skin', 'Skincare'],
+          ['#/shop?cat=makeup', 'Makeup'],
+          ['#/shop?cat=body', 'Hair & Body'],
+          ['#/routine', 'Routine Builder'],
+          ['#/shop?sale=1', 'Offers'],
+          ['#/wholesale', 'Wholesale']
+        ];
+        $('#desktop-nav').innerHTML = links.map(([h, t]) =>
+          `<a href="${h}" class="px-3.5 py-2 rounded-full hover:bg-alabaster hover:text-sakura transition whitespace-nowrap">${t}</a>`
+        ).join('');
+
+        $('#mobile-nav').innerHTML = `
+          <div class="p-5 flex items-center justify-between border-b border-hairline">
+            <span class="font-display text-xl font-extrabold text-obsidian">KYGA <span class="text-xs font-medium text-sakura">Skin Lab</span></span>
+            <button data-act="close" class="w-9 h-9 rounded-full hover:bg-alabaster flex items-center justify-center">✕</button>
+          </div>
+          <div class="p-5 flex-1 overflow-y-auto flex flex-col gap-1">
+            ${links.map(([h, t]) => `<a href="${h}" class="py-3 px-3 rounded-xl text-sm font-semibold hover:bg-alabaster hover:text-sakura transition">${t}</a>`).join('')}
+            <div class="my-3 border-t border-hairline"></div>
+            <a href="#/authentic" class="py-3 px-3 rounded-xl text-sm font-medium text-slatecool hover:bg-alabaster hover:text-sakura transition">Batch Code Scanner</a>
+            <a href="#/track" class="py-3 px-3 rounded-xl text-sm font-medium text-slatecool hover:bg-alabaster hover:text-sakura transition">Track My Order</a>
+          </div>`;
+      }
+
+      function productCard(p) {
+        const off = p.label > p.price, out = p.stock <= 0, low = !out && p.stock <= 5;
+        const pct = off ? Math.round((1 - p.price / p.label) * 100) : 0;
+
+        const cta = out
+          ? `<button data-act="qv" data-id="${p.id}" class="w-full py-2.5 px-4 rounded-full border border-hairline text-xs font-bold text-obsidian hover:border-sakura hover:text-sakura transition">Notify When Back</button>`
+          : p.shades
+          ? `<button data-act="qv" data-id="${p.id}" class="w-full py-2.5 px-4 rounded-full border border-obsidian/15 text-xs font-bold text-obsidian hover:bg-obsidian hover:text-white transition">Select Shade</button>`
+          : `<button data-act="add" data-id="${p.id}" class="w-full py-2.5 px-4 rounded-full bg-obsidian text-white text-xs font-bold hover:bg-sakura transition">Add to Bag</button>`;
+
+        return `
+        <article class="tilt-card group bg-white rounded-3xl border border-hairline overflow-hidden flex flex-col">
+          <div class="relative aspect-square p-6 flex items-center justify-center overflow-hidden bg-alabaster">
+            <div class="absolute inset-0 opacity-25 transition-opacity group-hover:opacity-45" style="background: radial-gradient(circle at 50% 60%, ${p.col}, transparent 72%);"></div>
+            <a href="#/product/${p.id}" class="relative z-10 w-full h-full flex items-center justify-center" data-bottle-wrap="${p.id}">
+              ${bottleSvg(p, null, 'h-4/5 w-auto drop-shadow-md transition-transform duration-500 group-hover:scale-105')}
+            </a>
+            <div class="absolute top-3.5 left-3.5 z-10 flex flex-col gap-1.5 items-start">
+              ${p.isNew ? '<span class="px-2.5 py-1 rounded-full bg-white/95 text-[10px] font-bold uppercase tracking-wider text-obsidian shadow-sm">New</span>' : ''}
+              ${off ? `<span class="px-2.5 py-1 rounded-full bg-sakura text-white text-[10px] font-bold uppercase tracking-wider">−${pct}%</span>` : ''}
+              ${out ? '<span class="px-2.5 py-1 rounded-full bg-obsidian/85 text-white text-[10px] font-bold uppercase tracking-wider">Sold Out</span>' : ''}
+              ${low ? `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Only ${p.stock} left</span>` : ''}
+            </div>
+            <button data-act="wish" data-id="${p.id}" aria-label="Save to wishlist"
+              class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/95 flex items-center justify-center shadow-sm hover:scale-110 transition ${wish.has(p.id) ? 'text-sakura' : 'text-slatecool hover:text-sakura'}">
+              <svg class="w-4 h-4 ${wish.has(p.id) ? 'fill-sakura stroke-sakura' : 'fill-none stroke-current'}" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+            </button>
+          </div>
+          <div class="p-4 sm:p-5 flex-1 flex flex-col">
+            <span class="text-[11px] uppercase tracking-[0.14em] font-bold text-sakura mb-1">${esc(p.brand)}</span>
+            <a href="#/product/${p.id}" class="text-sm font-bold text-obsidian leading-snug hover:text-sakura transition line-clamp-2 mb-2.5">${esc(p.name)}</a>
+            ${p.ing.length ? `<div class="flex flex-wrap gap-1 mb-3">${p.ing.map(i => `<span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-alabaster border border-hairline text-slatecool">${INGS[i].n}</span>`).join('')}</div>` : ''}
+            ${p.shades ? `
+              <div class="flex items-center gap-1.5 mb-3">
+                ${p.shades.map(s => `<button data-act="card-swatch" data-id="${p.id}" data-hex="${s.h}" title="${esc(s.n)}" class="w-4 h-4 rounded-full border border-white ring-1 ring-hairline hover:scale-125 transition" style="background:${s.h}"></button>`).join('')}
+                <span class="text-[11px] text-slatecool ml-1">${p.shades.length} shades</span>
+              </div>` : ''}
+            <div class="mt-auto pt-2 flex items-baseline gap-2 mb-3.5">
+              <span class="text-base font-extrabold text-obsidian">${rs(p.price)}</span>
+              ${off ? `<span class="text-xs text-slatecool line-through">${rs(p.label)}</span>` : ''}
+            </div>
+            ${cta}
+          </div>
+        </article>`;
+      }
+
+      /* =========================================================================
+         6. HOME PAGE: AURORA HERO + PARALLAX + ROUTINE + SHADE STUDIO + SCANNER
+      ========================================================================= */
+      function moodPicks(m) {
+        const s = PRODUCTS.filter(p => p.cat === 'skin' && p.stock > 0 && p.mood.includes(m));
+        return [
+          s.find(p => p.step === 'tone' || p.step === 'cleanse') || s[0],
+          s.find(p => p.step === 'treat') || s[1],
+          s.find(p => p.step === 'moist' || p.step === 'protect') || s[2]
+        ].filter(Boolean);
+      }
+
+      function renderHeroShelf() {
+        const picks = moodPicks(activeMood);
+        const floats = ['float-1', 'float-2', 'float-3'];
+        return picks.map((p, idx) => `
+          <div class="spring-in flex-1 min-w-0 max-w-[34%] flex flex-col items-center group ${idx === 1 ? 'z-20' : 'z-10'}" style="animation-delay:${idx * 90}ms">
+            <a href="#/product/${p.id}" class="${floats[idx]} flex flex-col items-center w-full">
+              ${bottleSvg(p, null, idx === 1 ? 'h-44 sm:h-64 md:h-72 w-auto max-w-full drop-shadow-2xl transition-transform duration-300 group-hover:scale-105' : 'h-32 sm:h-48 md:h-52 w-auto max-w-full drop-shadow-xl transition-transform duration-300 group-hover:scale-105')}
+              <div class="mt-3 glass-panel px-3 py-1.5 rounded-2xl shadow-glass flex flex-col items-center text-center leading-tight max-w-full group-hover:border-sakura/50 transition">
+                <span class="text-[11px] sm:text-xs font-bold text-obsidian truncate max-w-full">${esc(p.brand)}</span>
+                <span class="text-[11px] sm:text-xs font-extrabold text-sakura">${rs(p.price)}</span>
+              </div>
+            </a>
+          </div>
+        `).join('');
+      }
+
+      function setMood(m) {
+        activeMood = m;
+        const md = MOODS[m];
+        $$('[data-mood]').forEach(btn => {
+          const on = btn.dataset.mood === m;
+          btn.style.backgroundColor = on ? md.primary : '#FFFFFF';
+          btn.style.color = on ? '#FFFFFF' : '#0D0F14';
+          btn.style.borderColor = on ? md.primary : '#E6E9EF';
+        });
+        if ($('#mood-pill')) {
+          $('#mood-pill').textContent = md.tag;
+          $('#mood-pill').style.backgroundColor = md.soft;
+          $('#mood-pill').style.color = md.primary;
+        }
+        if ($('#mood-txt')) $('#mood-txt').textContent = md.t;
+        if ($('#mood-cta')) {
+          $('#mood-cta').textContent = `Shop ${md.n} Skin Edit`;
+          $('#mood-cta').href = `#/shop?mood=${m}`;
+        }
+        if ($('#orb-1')) $('#orb-1').style.background = md.primary;
+        if ($('#orb-2')) $('#orb-2').style.background = md.soft;
+        if ($('#hero-shelf')) $('#hero-shelf').innerHTML = renderHeroShelf();
+      }
+
+      function startHeroCycle() {
+        clearInterval(heroTimer);
+        const keys = Object.keys(MOODS);
+        heroTimer = setInterval(() => {
+          if (!$('#hero-shelf') || document.hidden) return;
+          setMood(keys[(keys.indexOf(activeMood) + 1) % keys.length]);
+        }, 7500);
+      }
+
+      /* --- 5-Step Midnight Obsidian Routine Builder --- */
+      function stepOpts(k) { return PRODUCTS.filter(p => p.step === k && p.stock > 0); }
+      function routinePicks() {
+        return STEPS.filter(([k]) => routine[k].on).map(([k]) => {
+          const o = stepOpts(k);
+          return o[routine[k].i % o.length];
+        }).filter(Boolean);
+      }
+
+      function routineHtml() {
+        const picks = routinePicks();
+        const sum = picks.reduce((a, p) => a + p.price, 0);
+        const full = picks.length === STEPS.length;
+        const save = full ? sum * ROUTINE_OFF : 0;
+        const pct = (picks.length / STEPS.length) * 100;
+
+        return `
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-sakura font-bold mb-2">
+              <span class="w-2 h-2 rounded-full bg-sakura animate-pulse"></span> 5-Step Seoul Regimen
+            </span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white">Build Your Glass-Skin Routine</h2>
+            <p class="text-sm text-white/65 mt-2 max-w-xl">Swap in-stock formulas for each step. Activate all 5 steps to unlock an instant 10% Routine Discount.</p>
+          </div>
+          <div class="w-full md:w-56">
+            <div class="flex justify-between text-xs font-bold text-white/80 mb-2">
+              <span>Routine Progress</span>
+              <span class="text-sakura">${picks.length} / ${STEPS.length}</span>
+            </div>
+            <div class="h-2 rounded-full bg-white/10 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-sakura to-pink-400 transition-all duration-500 rounded-full" style="width:${pct}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-3 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-5">
+          ${STEPS.map(([k, label], idx) => {
+            const opts = stepOpts(k);
+            if (!opts.length) return `<div class="dark-glass rounded-3xl p-4 flex flex-col justify-center text-center opacity-60 shrink-0 w-[78%] snap-start sm:w-auto"><span class="text-[11px] font-bold uppercase tracking-widest text-white/90">0${idx+1} · ${label}</span><p class="text-xs text-white/70 mt-3">All ${label.toLowerCase()} products are sold out right now.</p></div>`;
+            const p = opts[routine[k].i % opts.length];
+            const on = routine[k].on;
+            return `
+            <div class="dark-glass rounded-3xl p-4 flex flex-col justify-between transition-all duration-300 shrink-0 w-[78%] snap-start sm:w-auto ${on ? 'border-sakura/50 shadow-lg shadow-sakura/10' : 'opacity-45'}">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[11px] font-bold uppercase tracking-widest text-white/90">0${idx+1} · ${label}</span>
+                  <label class="inline-flex items-center cursor-pointer">
+                    <input type="checkbox" data-act="rtog" data-k="${k}" ${on ? 'checked' : ''} class="sr-only peer" />
+                    <div class="w-8 h-[18px] bg-white/15 rounded-full peer peer-checked:bg-sakura relative after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-3.5 after:w-3.5 after:transition-all peer-checked:after:translate-x-3.5"></div>
+                  </label>
+                </div>
+                <a href="#/product/${p.id}" class="h-36 rounded-2xl bg-white/[0.04] flex items-center justify-center mb-3 p-3 hover:bg-white/[0.08] transition overflow-hidden">
+                  <div class="spring-in">${bottleSvg(p, null, 'h-28 w-auto')}</div>
+                </a>
+                <div class="text-[11px] uppercase tracking-wider text-sakura font-bold">${esc(p.brand)}</div>
+                <div class="text-xs font-semibold text-white leading-snug min-h-[34px] mt-0.5">${esc(p.name)}</div>
+                <div class="text-sm font-extrabold text-white mt-2">${rs(p.price)}</div>
+              </div>
+              <div class="flex gap-2 mt-4">
+                <button data-act="rprev" data-k="${k}" ${opts.length < 2 ? 'disabled' : ''} aria-label="Previous ${label}"
+                  class="flex-1 h-9 rounded-full border border-white/15 text-white text-sm hover:border-sakura hover:text-sakura disabled:opacity-25 transition">‹</button>
+                <button data-act="rnext" data-k="${k}" ${opts.length < 2 ? 'disabled' : ''} aria-label="Next ${label}"
+                  class="flex-1 h-9 rounded-full border border-white/15 text-white text-sm hover:border-sakura hover:text-sakura disabled:opacity-25 transition">›</button>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+
+        <div class="mt-6 rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xl transition-all ${full ? 'shimmer-bar text-obsidian' : 'bg-white text-obsidian'}">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-display font-bold text-base">${picks.length} of ${STEPS.length} Steps Active</span>
+              ${full ? '<span class="px-3 py-0.5 rounded-full bg-sakura text-white text-[11px] font-bold">✦ 10% Routine Discount Unlocked!</span>' : ''}
+            </div>
+            <p class="text-xs text-slatecool mt-1">
+              ${full ? `You save ${rs(save)} automatically on this complete 5-step Seoul routine.` : `Activate ${STEPS.length - picks.length} more step${STEPS.length - picks.length > 1 ? 's' : ''} for 10% off.`}
+            </p>
+          </div>
+          <div class="flex items-center gap-5 w-full sm:w-auto justify-between sm:justify-end">
+            <div class="text-right">
+              <div class="font-display text-3xl font-extrabold text-obsidian leading-none">${rs(sum - save)}</div>
+              ${save ? `<div class="text-xs text-slatecool line-through mt-0.5">${rs(sum)}</div>` : ''}
+            </div>
+            <button data-act="radd" ${picks.length ? '' : 'disabled'}
+              class="px-7 py-3.5 rounded-full bg-sakura text-white text-xs sm:text-sm font-bold hover:bg-sakuraDark disabled:opacity-40 transition shadow-sakura">
+              Add Routine to Bag
+            </button>
+          </div>
+        </div>`;
+      }
+
+      /* --- Interactive Lip & Concealer Shade Studio (Animated Liquid Brushstroke) --- */
+      function studioHtml() {
+        const p = byId(studio.id);
+        const s = p.shades[studio.sh];
+        const tone = SKIN_TONES[studio.tone];
+        const out = s.s <= 0;
+
+        return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-6 relative rounded-[32px] bg-alabaster border border-hairline p-6 sm:p-10 overflow-hidden">
+            <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full blur-3xl opacity-30 transition-colors duration-500" style="background:${s.h}"></div>
+            <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+              <div class="flex flex-col items-center justify-center py-2">
+                <div class="spring-in">${bottleSvg(p, s.h, 'h-56 sm:h-64 w-auto drop-shadow-2xl')}</div>
+              </div>
+              <div class="glass-panel rounded-3xl p-5 shadow-glass">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-[10px] uppercase tracking-[0.16em] font-bold text-slatecool">Live Arm Swatch</span>
+                  <span class="text-[11px] font-bold text-sakura">${tone.n}</span>
+                </div>
+                <div class="relative h-36 rounded-2xl overflow-hidden shadow-inner transition-colors duration-500 flex items-center justify-center" style="background: linear-gradient(135deg, ${tone.hex} 0%, ${tone.hex}DD 100%);">
+                  <svg viewBox="0 0 220 90" class="w-48 h-auto drop-shadow-sm" aria-hidden="true">
+                    <path class="brush-stroke" d="M22 52 C55 34, 110 34, 152 46 C176 52, 192 42, 200 44" fill="none" stroke="${s.h}" stroke-width="26" stroke-linecap="round" />
+                    <path class="brush-stroke" d="M38 46 C78 36, 132 36, 174 44" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.32" />
+                  </svg>
+                </div>
+                <div class="mt-4">
+                  <span class="text-[10px] uppercase tracking-wider text-slatecool font-bold block mb-2">Sri Lankan Skin Tone</span>
+                  <div class="grid grid-cols-4 gap-2">
+                    ${SKIN_TONES.map((t, idx) => `
+                      <button data-act="stone" data-i="${idx}" class="flex flex-col items-center gap-1 p-1.5 rounded-xl border transition ${idx === studio.tone ? 'border-sakura bg-white shadow-sm' : 'border-transparent hover:bg-white/70'}">
+                        <span class="w-6 h-6 rounded-full border border-black/10" style="background:${t.hex}"></span>
+                        <span class="text-[9px] font-bold text-obsidian truncate w-full text-center">${t.n.split('-')[0]}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <span class="text-xs uppercase tracking-[0.2em] text-sakura font-bold block mb-2">Interactive Shade Studio <span class="inline-block align-middle ml-2 px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold tracking-wider normal-case">Optional add-on</span></span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-obsidian leading-tight">Preview Shades on Your Skin Tone</h2>
+            <p class="text-sm text-slatecool mt-3 mb-6 max-w-lg leading-relaxed">
+              Tap any shade to watch the pigment glide across your skin undertone in real time. Sold-out shades are marked with a diagonal slash.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              ${PRODUCTS.filter(x => x.shades).map(x => `
+                <button data-act="sprod" data-id="${x.id}" class="px-4 py-2 rounded-full text-xs font-bold border transition ${x.id === p.id ? 'bg-obsidian text-white border-obsidian' : 'bg-white text-obsidian border-hairline hover:border-sakura'}">
+                  ${esc(x.brand)} · ${x.shape === 'lip' ? 'Ink Velvet Tint' : 'Tip Concealer'}
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex flex-wrap gap-3 mb-6">
+              ${p.shades.map((sh, idx) => `
+                <button data-act="sshade" data-i="${idx}" aria-label="${esc(sh.n)}"
+                  class="relative w-11 h-11 rounded-full border-[3px] border-white transition-transform hover:scale-110 ${idx === studio.sh ? 'ring-2 ring-sakura scale-110 shadow-md' : 'ring-1 ring-hairline'} ${sh.s <= 0 ? 'shade-oos opacity-75' : ''}"
+                  style="background:${sh.h}"></button>
+              `).join('')}
+            </div>
+            <div class="p-4 rounded-2xl bg-alabaster border border-hairline mb-6 flex items-center justify-between gap-4">
+              <div>
+                <div class="text-sm font-extrabold text-obsidian">${esc(s.n)}</div>
+                <div class="text-xs mt-0.5 ${out ? 'text-sakura font-bold' : 'text-slatecool'}">
+                  ${out ? 'Sold Out — Restocking Soon' : s.s <= 5 ? `Only ${s.s} left in stock` : 'In Stock · Ready to dispatch'}
+                </div>
+              </div>
+              <div class="text-lg font-extrabold text-obsidian">${rs(p.price)}</div>
+            </div>
+            ${out
+              ? `<button data-act="qv" data-id="${p.id}" class="px-7 py-3.5 rounded-full border border-obsidian text-obsidian text-sm font-bold hover:bg-obsidian hover:text-white transition">Notify Me on WhatsApp</button>`
+              : `<button data-act="add" data-id="${p.id}" data-shade="${studio.sh}" class="px-8 py-3.5 rounded-full bg-sakura text-white text-sm font-bold hover:bg-sakuraDark transition shadow-sakura">Add ${esc(s.n)} to Bag</button>`}
+          </div>
+        </div>`;
+      }
+
+      /* --- Holographic Laser Batch Code Scanner --- */
+      function authHtml() {
+        return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6">
+            <span class="text-xs uppercase tracking-[0.2em] text-sakura font-bold block mb-2">Batch Provenance <span class="inline-block align-middle ml-2 px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-bold tracking-wider normal-case">Optional add-on</span></span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-obsidian leading-tight">Holographic Batch Code Scanner</h2>
+            <p class="text-sm text-slatecool mt-3 max-w-lg leading-relaxed">
+              Every product we import is logged with its batch number and expiry date. Scan your KYGA box sticker code to verify authenticity.
+            </p>
+          </div>
+          <div class="lg:col-span-6">
+            <div id="scanner-box" class="relative overflow-hidden bg-white rounded-3xl p-6 sm:p-8 border border-hairline shadow-glass">
+              <div id="laser-slot"></div>
+              <label for="bcode" class="text-xs uppercase tracking-[0.14em] font-bold text-obsidian block mb-3">KYGA Batch Sticker Code</label>
+              <form id="auth-form" class="flex flex-col sm:flex-row gap-2.5">
+                <input id="bcode" type="text" placeholder="KY-2611-0457" autocomplete="off"
+                  class="flex-1 h-12 px-5 rounded-full bg-alabaster border border-hairline text-sm font-bold uppercase tracking-wider text-obsidian focus:outline-none focus:border-sakura transition" />
+                <button type="submit" class="h-12 px-7 rounded-full bg-obsidian text-white text-xs font-bold uppercase tracking-wider hover:bg-sakura transition shrink-0">Verify Code</button>
+              </form>
+              <div class="mt-3 flex items-center gap-2 text-xs text-slatecool">
+                <span>Try sample:</span>
+                <button type="button" data-act="sample-code" class="px-3 py-1 rounded-full bg-sakura/10 text-sakura font-bold hover:bg-sakura hover:text-white transition">KY-2611-0457</button>
+              </div>
+              <div id="auth-res" class="hidden mt-5 rounded-2xl p-5"></div>
+            </div>
+          </div>
+        </div>`;
+      }
+
+      function runBatchScan(code) {
+        const res = $('#auth-res');
+        const slot = $('#laser-slot');
+        const c = code.trim().toUpperCase();
+        res.classList.add('hidden');
+        slot.innerHTML = '<div class="laser-line"></div>';
+
+        setTimeout(() => {
+          slot.innerHTML = '';
+          res.classList.remove('hidden', 'holo-card', 'bg-rose-50', 'text-rose-800', 'border-rose-200');
+          if (/^KY-?\d{4}-?\d{3,4}$/.test(c)) {
+            const p = PRODUCTS[(c.replace(/\D/g, '').split('').reduce((a, d) => a + +d, 0)) % PRODUCTS.length];
+            res.classList.add('holo-card', 'spring-in');
+            res.innerHTML = `
+              <div class="flex items-center justify-between mb-3">
+                <span class="inline-flex items-center gap-2 font-display font-bold text-emerald-800 text-sm">
+                  <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs">✓</span>
+                  Verified Authentic KYGA Stock
+                </span>
+                <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-600/10 text-emerald-700">100% Genuine</span>
+              </div>
+              <dl class="grid grid-cols-2 gap-y-2 text-xs text-obsidian">
+                <dt class="text-slatecool">Product</dt><dd class="font-bold">${esc(p.brand)} ${esc(p.name)}</dd>
+                <dt class="text-slatecool">Batch Code</dt><dd class="font-bold">${esc(c)}</dd>
+                <dt class="text-slatecool">Received</dt><dd class="font-bold">14 Nov 2026 (sample)</dd>
+                <dt class="text-slatecool">Best Before</dt><dd class="font-bold">Oct 2028 (sample)</dd>
+              </dl>`;
+          } else {
+            res.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-200', 'spring-in');
+            res.innerHTML = `<div class="font-bold text-sm">Batch Code Not Found</div><p class="text-xs mt-1">Please check the letters again (e.g. KY-2611-0457) or send a photo of the box on WhatsApp.</p>`;
+          }
+        }, 700);
+      }
+
+      /* --- Home Page Assembly --- */
+      function pageHome() {
+        const md = MOODS[activeMood];
+        const newP = PRODUCTS.filter(p => p.isNew && !p.shades).slice(0, 4);
+
+        $('#app').innerHTML = `
+        <!-- 1. Aurora Glass-Skin Hero -->
+        <section class="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-white">
+          <div id="orb-1" class="aurora-orb-1 absolute -top-24 right-[8%] w-[420px] h-[420px] rounded-full blur-[110px] opacity-25 pointer-events-none transition-colors duration-700" style="background:${md.primary}"></div>
+          <div id="orb-2" class="aurora-orb-2 absolute bottom-0 left-[5%] w-[360px] h-[360px] rounded-full blur-[100px] opacity-60 pointer-events-none transition-colors duration-700" style="background:${md.soft}"></div>
+
+          <div class="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6">
+              <span id="mood-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] uppercase tracking-[0.18em] font-bold mb-6 transition-colors duration-500" style="background:${md.soft}; color:${md.primary}">${md.tag}</span>
+              <h1 class="font-display text-5xl sm:text-6xl lg:text-[66px] font-extrabold text-obsidian leading-[1.03]">
+                Seoul Glass Skin, <span class="text-sakura">Matched</span> to You.
+              </h1>
+              <p class="text-sm sm:text-base text-slatecool mt-5 max-w-lg leading-relaxed">
+                Pick your skin type below to morph the lab and preview live in-stock Korean skincare curated for Sri Lankan weather.
+              </p>
+
+              <div class="flex flex-wrap gap-2.5 mt-7">
+                ${Object.entries(MOODS).map(([k, v]) => `
+                  <button data-mood="${k}" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold border transition-all duration-300 shadow-sm"
+                    style="${k === activeMood ? `background:${v.primary}; color:#FFFFFF; border-color:${v.primary};` : 'background:#FFFFFF; color:#0D0F14; border-color:#E6E9EF;'}">${v.n}</button>
+                `).join('')}
+              </div>
+
+              <p id="mood-txt" class="text-sm text-obsidian/80 mt-5 min-h-[44px] max-w-md leading-relaxed">${md.t}</p>
+
+              <div class="mt-7 flex flex-wrap items-center gap-3.5">
+                <a id="mood-cta" href="#/shop?mood=${activeMood}" class="px-7 py-3.5 rounded-full bg-sakura text-white text-sm font-bold hover:bg-sakuraDark transition shadow-sakura">Shop ${md.n} Skin Edit</a>
+                <a href="#/routine" class="px-7 py-3.5 rounded-full bg-white border border-hairline text-obsidian text-sm font-bold hover:border-obsidian transition">5-Step Routine</a>
+              </div>
+            </div>
+
+            <!-- Interactive 3D Mouse-Tracking Parallax Stage -->
+            <div class="lg:col-span-6">
+              <div id="parallax-stage" class="relative rounded-[36px] glass-panel p-6 sm:p-10 min-h-[380px] sm:min-h-[460px] flex flex-col justify-end shadow-glass overflow-hidden transition-transform duration-200 ease-out">
+                <!-- Floating Serum Droplets -->
+                <span class="droplet absolute top-10 left-12 w-3 h-3 rounded-full bg-white/90 shadow-sm border border-white"></span>
+                <span class="droplet absolute top-20 right-16 w-4 h-4 rounded-full bg-sakura/20 border border-white" style="animation-delay:1.2s"></span>
+                <span class="droplet absolute bottom-28 left-8 w-2.5 h-2.5 rounded-full bg-sky-300/40 border border-white" style="animation-delay:2.1s"></span>
+
+                <div class="absolute inset-x-10 bottom-10 h-14 rounded-[100%] bg-obsidian/[0.04] blur-xl pointer-events-none"></div>
+                <div id="hero-shelf" class="relative z-10 flex items-end justify-center gap-2 sm:gap-5 pt-4">
+                  ${renderHeroShelf()}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Glass Brand Marquee -->
+        <div class="border-y border-hairline bg-alabaster/80 backdrop-blur py-4 overflow-hidden select-none">
+          <div class="marquee-track flex items-center gap-12 text-xs uppercase tracking-[0.26em] font-bold text-slatecool">
+            ${[...BRANDS, ...BRANDS, ...BRANDS].map(b => `<span class="flex items-center gap-12 whitespace-nowrap">${esc(b)} <span class="text-sakura text-[10px]">✦</span></span>`).join('')}
+          </div>
+        </div>
+
+        <!-- 3. Interactive Ingredient Lab -->
+        <section class="reveal py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+          <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+              <div>
+                <span class="text-xs uppercase tracking-[0.2em] text-sakura font-bold block mb-2">Key Ingredients</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-obsidian">Shop by Ingredient</h2>
+              </div>
+              <p class="text-sm text-slatecool max-w-sm">Start from the proven Korean active your skin loves, not the brand name.</p>
+            </div>
+            <div class="flex gap-4 overflow-x-auto pb-4 no-scrollbar snap-x snap-mandatory">
+              ${Object.entries(INGS).map(([k, v]) => `
+                <a href="#/shop?ing=${k}" class="snap-start shrink-0 w-60 sm:w-64 rounded-3xl p-6 flex flex-col justify-between min-h-[240px] relative overflow-hidden group transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card border border-black/[0.04]" style="background:${v.bg}; color:${v.accent}">
+                  <span class="droplet absolute right-5 top-5 w-12 h-12 rounded-full opacity-35" style="background:${v.bubble}"></span>
+                  <span class="droplet absolute right-14 top-14 w-5 h-5 rounded-full opacity-45" style="background:${v.bubble}; animation-delay:1.1s"></span>
+                  <div class="relative z-10 mt-10">
+                    <h3 class="font-display text-2xl font-bold mb-2">${v.n}</h3>
+                    <p class="text-xs leading-relaxed opacity-85">${v.d}</p>
+                  </div>
+                  <div class="relative z-10 mt-6 text-xs font-bold flex items-center justify-between">
+                    <span>${PRODUCTS.filter(p => p.ing.includes(k)).length} products</span>
+                    <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+                  </div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Just Landed -->
+        <section class="reveal py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-alabaster border-y border-hairline">
+          <div class="max-w-7xl mx-auto">
+            <div class="flex items-end justify-between gap-4 mb-10">
+              <div>
+                <span class="text-xs uppercase tracking-[0.2em] text-sakura font-bold block mb-2">Fresh From Korea</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-bold text-obsidian">Just Landed</h2>
+              </div>
+              <a href="#/shop?new=1" class="text-xs font-bold uppercase tracking-widest text-sakura border-b-2 border-sakura pb-0.5 hover:opacity-75 transition">See All New</a>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+              ${newP.map(productCard).join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Midnight Obsidian 5-Step Routine Builder -->
+        <section id="rt-section" class="reveal relative overflow-hidden py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-midnight">
+          <div class="aurora-orb-1 absolute -top-20 left-1/4 w-96 h-96 rounded-full bg-sakura/20 blur-[120px] pointer-events-none"></div>
+          <div class="max-w-7xl mx-auto relative z-10" id="rt-inner">${routineHtml()}</div>
+        </section>
+
+        <!-- 6. Interactive Shade Studio -->
+        <section class="reveal py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+          <div class="max-w-7xl mx-auto" id="studio-inner">${studioHtml()}</div>
+        </section>
+
+        <!-- 7. Holographic Batch Code Scanner -->
+        <section class="reveal py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-alabaster border-y border-hairline">
+          <div class="max-w-7xl mx-auto">${authHtml()}</div>
+        </section>
+
+        <!-- 8. Wholesale & Promises -->
+        <section class="reveal py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-white">
+          <div class="max-w-7xl mx-auto">
+            <div class="rounded-[32px] bg-midnight text-white p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-14 relative overflow-hidden">
+              <div class="absolute right-0 top-0 w-72 h-72 bg-sakura/25 blur-[90px] pointer-events-none"></div>
+              <div class="relative z-10">
+                <span class="text-xs uppercase tracking-[0.2em] text-sakura font-bold block mb-2">B2B &amp; Salon Supply</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold">Buying for a Shop or Salon?</h2>
+                <p class="text-sm text-white/65 mt-2 max-w-xl">Wholesale prices are shared directly with Sri Lankan retailers, pharmacies, and salons.</p>
+              </div>
+              <div class="relative z-10 flex flex-wrap gap-3">
+                <a href="#/wholesale" class="px-6 py-3.5 rounded-full bg-sakura text-white text-xs font-bold uppercase tracking-wider hover:bg-sakuraDark transition shadow-sakura">Request Price List</a>
+                <button data-act="wa" data-msg="Hi KYGA, please send the wholesale price list" class="px-6 py-3.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-bold uppercase tracking-wider hover:bg-white/20 transition">WhatsApp Us</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              ${[
+                ['Authentic, Batch Tracked', 'Every unit is recorded by Korean batch and expiry in our stock system.'],
+                ['Islandwide in 1 to 3 Days', 'Tracked courier across all 25 Sri Lankan districts. Free over Rs 10,000.'],
+                ['Cash on Delivery', 'Pay the courier comfortably when your parcel arrives at your door.'],
+                ['Real Stock, Real Time', 'If it shows in stock here, it is physically on our shelf.']
+              ].map(([t, d]) => `<div class="border-t-2 border-sakura/30 pt-4"><h3 class="text-sm font-bold text-obsidian mb-1">${t}</h3><p class="text-xs text-slatecool leading-relaxed">${d}</p></div>`).join('')}
+            </div>
+          </div>
+        </section>`;
+
+        // 3D Parallax Mouse Tracking on Hero Stage
+        const stage = $('#parallax-stage');
+        if (stage) {
+          stage.addEventListener('mousemove', e => {
+            const r = stage.getBoundingClientRect();
+            const x = ((e.clientX - r.left) / r.width - 0.5) * 10;
+            const y = ((e.clientY - r.top) / r.height - 0.5) * 10;
+            stage.style.transform = `perspective(900px) rotateY(${x.toFixed(2)}deg) rotateX(${(-y).toFixed(2)}deg)`;
+          });
+          stage.addEventListener('mouseleave', () => { stage.style.transform = ''; });
+        }
+
+        startHeroCycle();
+        initObservers();
+      }
+
+      /* =========================================================================
+         7. SHOP, PRODUCT, BAG, CHECKOUT, TRACK, WHOLESALE
+      ========================================================================= */
+      function pageShop(q) {
+        const f = {
+          cat: q.get('cat') || '', mood: q.get('mood') || '', ing: q.get('ing') || '', brand: q.get('brand') || '',
+          sale: q.get('sale') === '1', isNew: q.get('new') === '1', wish: q.get('wish') === '1', instock: q.get('instock') === '1',
+          max: +(q.get('max') || 7000), sort: q.get('sort') || 'pop', text: (q.get('q') || '').toLowerCase()
+        };
+
+        // Auto-expand any accordion section that has an active URL filter
+        if (f.cat) openFilters.add('cat');
+        if (f.mood) openFilters.add('mood');
+        if (f.ing) openFilters.add('ing');
+        if (f.brand) openFilters.add('brand');
+        if (f.instock || f.max < 7000) openFilters.add('price');
+
+        const list = PRODUCTS.filter(p =>
+          (!f.cat || p.cat === f.cat) && (!f.mood || p.mood.includes(f.mood)) && (!f.ing || p.ing.includes(f.ing)) &&
+          (!f.brand || p.brand === f.brand) && (!f.sale || p.label > p.price) && (!f.isNew || p.isNew) &&
+          (!f.wish || wish.has(p.id)) && (!f.instock || p.stock > 0) && p.price <= f.max &&
+          (!f.text || (p.name + ' ' + p.brand + ' ' + p.ing.map(i => INGS[i].n).join(' ')).toLowerCase().includes(f.text))
+        );
+        list.sort({ pop:(a,b)=>b.stock-a.stock, low:(a,b)=>a.price-b.price, high:(a,b)=>b.price-a.price, new:(a,b)=>(b.isNew||0)-(a.isNew||0) }[f.sort]);
+
+        const title = f.wish ? 'Your Wishlist' : f.text ? `Results for “${esc(q.get('q'))}”` : f.sale ? 'Offers' : f.isNew ? 'Just Landed' : f.ing ? INGS[f.ing].n : f.mood ? `${MOODS[f.mood].n} Skin Edit` : f.brand ? esc(f.brand) : f.cat ? CATS[f.cat] : 'Shop All';
+        const set = (k, v) => { const n = new URLSearchParams(q); (v === '' || n.get(k) === v) ? n.delete(k) : n.set(k, v); return '#/shop' + (n.toString() ? '?' + n : ''); };
+
+        // Build Active Filter Chips
+        const activeChips = [];
+        if (f.cat) activeChips.push({ label: CATS[f.cat], href: set('cat', '') });
+        if (f.mood) activeChips.push({ label: `${MOODS[f.mood].n} Skin`, href: set('mood', '') });
+        if (f.ing) activeChips.push({ label: INGS[f.ing].n, href: set('ing', '') });
+        if (f.brand) activeChips.push({ label: esc(f.brand), href: set('brand', '') });
+        if (f.sale) activeChips.push({ label: 'Offers', href: set('sale', '') });
+        if (f.isNew) activeChips.push({ label: 'New Arrivals', href: set('new', '') });
+        if (f.wish) activeChips.push({ label: 'Wishlist', href: set('wish', '') });
+        if (f.instock) activeChips.push({ label: 'In Stock Only', href: set('instock', '') });
+        if (f.max < 7000) activeChips.push({ label: `Up to ${rs(f.max)}`, href: set('max', '') });
+
+        const accHeader = (key, label, badge) => `
+          <button type="button" data-act="acc-toggle" data-k="${key}"
+            class="w-full flex items-center justify-between gap-2 px-4 py-3.5 text-left hover:bg-alabaster/70 transition">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-xs font-bold uppercase tracking-[0.14em] text-obsidian">${label}</span>
+              ${badge ? `<span class="px-2 py-0.5 rounded-full bg-sakura/10 text-sakura text-[10px] font-bold truncate max-w-[110px]">${badge}</span>` : ''}
+            </div>
+            <svg class="acc-chev w-4 h-4 text-slatecool shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>`;
+
+        const priceBadge = (f.instock ? 1 : 0) + (f.max < 7000 ? 1 : 0);
+
+        $('#app').innerHTML = `
+        <section class="bg-alabaster border-b border-hairline py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+          <div class="max-w-7xl mx-auto">
+            <div class="text-xs text-slatecool mb-2"><a href="#/" class="hover:text-sakura">Home</a> / ${title}</div>
+            <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-obsidian">${title}</h1>
+          </div>
+        </section>
+        <section class="py-10 px-4 sm:px-6 lg:px-8">
+          <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Collapsible Glassmorphic Filter Sidebar (Desktop + Mobile Bottom Sheet) -->
+            <aside id="shop-filters" class="fixed inset-x-0 bottom-0 max-h-[84vh] overflow-y-auto bg-white z-50 rounded-t-3xl p-5 translate-y-full transition-transform duration-300 shadow-2xl lg:shadow-none lg:static lg:translate-y-0 lg:col-span-3 lg:p-0 lg:max-h-none lg:z-auto lg:bg-transparent space-y-3">
+              <div class="flex items-center justify-between lg:hidden pb-3 mb-1 border-b border-hairline">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-display text-xl font-bold text-obsidian">Filters</h3>
+                  ${activeChips.length ? `<span class="px-2 py-0.5 rounded-full bg-sakura text-white text-[10px] font-bold">${activeChips.length}</span>` : ''}
+                </div>
+                <button data-act="fclose" class="w-9 h-9 rounded-full bg-alabaster flex items-center justify-center text-sm font-bold">✕</button>
+              </div>
+
+              <!-- 1. Category Accordion -->
+              <div class="acc-item ${openFilters.has('cat') ? 'acc-open' : ''} rounded-2xl bg-white border border-hairline shadow-sm overflow-hidden" data-acc="cat">
+                ${accHeader('cat', 'Category', f.cat ? CATS[f.cat] : '')}
+                <div class="acc-body">
+                  <div class="acc-inner">
+                    <div class="px-3 pb-3.5 pt-1 space-y-1.5">
+                      ${Object.entries(CATS).map(([v, t]) => {
+                        const on = f.cat === v;
+                        const cnt = PRODUCTS.filter(p => p.cat === v).length;
+                        return `
+                        <a href="${set('cat', v)}" class="flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-bold transition ${on ? 'border-sakura bg-sakura/[0.06] text-sakura shadow-sm' : 'border-transparent bg-alabaster/70 text-obsidian hover:bg-alabaster hover:border-hairline'}">
+                          <span class="flex items-center gap-2.5">
+                            <span class="${on ? 'text-sakura' : 'text-slatecool'}">${CAT_ICONS[v]}</span>
+                            <span>${t}</span>
+                          </span>
+                          <span class="flex items-center gap-1.5">
+                            <span class="text-[11px] font-semibold ${on ? 'text-sakura' : 'text-slatecool'}">${cnt}</span>
+                            ${on ? '<span class="w-4 h-4 rounded-full bg-sakura text-white flex items-center justify-center text-[10px]">✓</span>' : ''}
+                          </span>
+                        </a>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Skin Type Accordion (2x2 Aurora Mini-Cards) -->
+              <div class="acc-item ${openFilters.has('mood') ? 'acc-open' : ''} rounded-2xl bg-white border border-hairline shadow-sm overflow-hidden" data-acc="mood">
+                ${accHeader('mood', 'Skin Type', f.mood ? MOODS[f.mood].n : '')}
+                <div class="acc-body">
+                  <div class="acc-inner">
+                    <div class="px-3 pb-3.5 pt-1 grid grid-cols-2 gap-2">
+                      ${Object.entries(MOODS).map(([k, v]) => {
+                        const on = f.mood === k;
+                        return `
+                        <a href="${set('mood', k)}" class="p-3 rounded-xl border transition-all duration-200 flex flex-col justify-between min-h-[76px] hover:-translate-y-0.5"
+                          style="${on ? `border-color:${v.primary}; background:${v.soft}80; box-shadow: 0 8px 18px -8px ${v.primary};` : 'border-color:#E6E9EF; background:#FFFFFF;'}">
+                          <div class="flex items-center justify-between">
+                            <span class="w-3 h-3 rounded-full ring-2 ring-white shadow-sm" style="background:${v.primary}"></span>
+                            ${on ? `<span class="text-[10px] font-extrabold" style="color:${v.primary}">✓</span>` : ''}
+                          </div>
+                          <div class="mt-2">
+                            <div class="text-xs font-extrabold text-obsidian leading-tight">${v.n}</div>
+                            <div class="text-[10px] text-slatecool leading-tight mt-0.5">${MOOD_SUBS[k]}</div>
+                          </div>
+                        </a>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Key Ingredient Accordion (Botanical Lab Tags) -->
+              <div class="acc-item ${openFilters.has('ing') ? 'acc-open' : ''} rounded-2xl bg-white border border-hairline shadow-sm overflow-hidden" data-acc="ing">
+                ${accHeader('ing', 'Key Ingredient', f.ing ? INGS[f.ing].n : '')}
+                <div class="acc-body">
+                  <div class="acc-inner">
+                    <div class="px-3 pb-3.5 pt-1 flex flex-wrap gap-1.5">
+                      ${Object.entries(INGS).map(([k, v]) => {
+                        const on = f.ing === k;
+                        const cnt = PRODUCTS.filter(p => p.ing.includes(k)).length;
+                        return `
+                        <a href="${set('ing', k)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold border transition-all hover:-translate-y-0.5"
+                          style="${on ? `background:${v.accent}; color:#FFFFFF; border-color:${v.accent};` : `background:${v.bg}; color:${v.accent}; border-color:${v.bubble}55;`}">
+                          <span class="w-2 h-2 rounded-full" style="background:${on ? '#FFFFFF' : v.bubble}"></span>
+                          <span>${v.n}</span>
+                          <span class="opacity-70 text-[10px]">${cnt}</span>
+                        </a>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. Brand Accordion (Checklist Rows) -->
+              <div class="acc-item ${openFilters.has('brand') ? 'acc-open' : ''} rounded-2xl bg-white border border-hairline shadow-sm overflow-hidden" data-acc="brand">
+                ${accHeader('brand', 'Brand', f.brand ? esc(f.brand) : '')}
+                <div class="acc-body">
+                  <div class="acc-inner">
+                    <div class="px-3 pb-3.5 pt-1 space-y-1 max-h-56 overflow-y-auto no-scrollbar">
+                      ${BRANDS.map(b => {
+                        const on = f.brand === b;
+                        const cnt = PRODUCTS.filter(p => p.brand === b).length;
+                        return `
+                        <a href="${set('brand', b)}" class="flex items-center justify-between px-2.5 py-2 rounded-xl text-xs transition ${on ? 'bg-sakura/[0.06] text-sakura font-bold' : 'text-obsidian font-medium hover:bg-alabaster'}">
+                          <span class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-4 h-4 rounded-md border flex items-center justify-center text-[10px] transition shrink-0 ${on ? 'bg-sakura border-sakura text-white' : 'border-hairline bg-white'}">${on ? '✓' : ''}</span>
+                            <span class="truncate">${esc(b)}</span>
+                          </span>
+                          <span class="text-[11px] text-slatecool font-semibold ml-2">${cnt}</span>
+                        </a>`;
+                      }).join('')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 5. Price & Availability Accordion -->
+              <div class="acc-item ${openFilters.has('price') ? 'acc-open' : ''} rounded-2xl bg-white border border-hairline shadow-sm overflow-hidden" data-acc="price">
+                ${accHeader('price', 'Price & Stock', priceBadge ? String(priceBadge) : '')}
+                <div class="acc-body">
+                  <div class="acc-inner">
+                    <div class="px-4 pb-4 pt-1 space-y-4">
+                      <div>
+                        <div class="flex items-center justify-between mb-2.5">
+                          <span class="text-[11px] font-bold uppercase tracking-wider text-slatecool">Max Price</span>
+                          <span id="max-val" class="px-2.5 py-0.5 rounded-full bg-sakura/10 text-sakura text-xs font-extrabold">${rs(f.max)}</span>
+                        </div>
+                        <input id="max-range" type="range" min="2000" max="7000" step="250" value="${f.max}" class="w-full" />
+                        <div class="flex justify-between text-[10px] text-slatecool mt-1.5 font-medium">
+                          <span>Rs 2,000</span><span>Rs 7,000</span>
+                        </div>
+                      </div>
+                      <label class="flex items-center justify-between pt-3 border-t border-hairline cursor-pointer">
+                        <span class="text-xs font-bold text-obsidian">In Stock Only</span>
+                        <span class="relative inline-flex items-center">
+                          <input id="in-stock-only" type="checkbox" ${f.instock ? 'checked' : ''} class="sr-only peer" />
+                          <div class="w-10 h-5 bg-hairline rounded-full peer peer-checked:bg-sakura transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:shadow-sm after:transition-transform peer-checked:after:translate-x-5"></div>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              ${activeChips.length ? `<a href="#/shop" class="block text-center py-2.5 rounded-full border border-hairline bg-white text-xs font-bold text-slatecool hover:border-sakura hover:text-sakura transition">Reset All Filters</a>` : ''}
+            </aside>
+
+            <!-- Product Grid Column -->
+            <div class="lg:col-span-9">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                  <button data-act="fopen" class="lg:hidden inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-hairline text-xs font-bold shadow-sm hover:border-sakura transition">
+                    <span>Filters</span>
+                    ${activeChips.length ? `<span class="w-4 h-4 rounded-full bg-sakura text-white text-[10px] flex items-center justify-center">${activeChips.length}</span>` : ''}
+                  </button>
+                  <span class="text-xs font-bold text-slatecool">${list.length} products</span>
+                </div>
+                <select id="shop-sort" class="h-10 px-4 rounded-full bg-white border border-hairline text-xs font-bold focus:outline-none focus:border-sakura">
+                  ${[['pop','Most in Stock'],['new','Newest'],['low','Price: Low to High'],['high','Price: High to Low']].map(([v, t]) => `<option value="${v}" ${f.sort === v ? 'selected' : ''}>${t}</option>`).join('')}
+                </select>
+              </div>
+
+              <!-- Dismissible Active Filter Chips -->
+              ${activeChips.length ? `
+                <div class="flex flex-wrap items-center gap-2 mb-6">
+                  ${activeChips.map(c => `
+                    <a href="${c.href}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sakura/10 border border-sakura/20 text-sakura text-xs font-bold hover:bg-sakura hover:text-white transition">
+                      <span>${c.label}</span>
+                      <span class="text-[11px] leading-none">×</span>
+                    </a>
+                  `).join('')}
+                  <a href="#/shop" class="text-xs font-bold text-slatecool hover:text-sakura underline ml-1">Reset all</a>
+                </div>` : ''}
+
+              ${list.length ? `<div class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">${list.map(productCard).join('')}</div>`
+                : `<div class="rounded-3xl border border-dashed border-hairline p-14 text-center"><p class="text-sm text-slatecool mb-4">Nothing matches these filters.</p><a href="#/shop" class="inline-block px-6 py-2.5 rounded-full bg-obsidian text-white text-xs font-bold">Clear Filters</a></div>`}
+            </div>
+          </div>
+        </section>`;
+        $('#max-range').oninput = e => $('#max-val').textContent = rs(+e.target.value);
+        $('#max-range').onchange = e => go(set('max', e.target.value));
+        $('#in-stock-only').onchange = () => go(set('instock', '1'));
+        $('#shop-sort').onchange = e => go(set('sort', e.target.value));
+        initObservers();
+      }
+
+      function etaText(d) {
+        if (['Colombo','Gampaha','Kalutara'].includes(d)) return 'Usually next working day';
+        if (['Jaffna','Kilinochchi','Mannar','Vavuniya','Mullaitivu','Batticaloa','Ampara','Trincomalee','Monaragala'].includes(d)) return 'Usually 2 to 3 working days';
+        return 'Usually 1 to 2 working days';
+      }
+
+      function pdpHtml(p, compact = false) {
+        const s = p.shades ? p.shades[pdp.sh] : null, stock = s ? s.s : p.stock, out = stock <= 0, off = p.label > p.price, col = s ? s.h : null;
+        const views = [bottleSvg(p, col, 'h-4/5 w-auto drop-shadow-xl'), bottleSvg(p, col, 'h-4/5 w-auto drop-shadow-xl -rotate-12 scale-105')];
+        const tabs = [
+          ['Why It Works', p.ing.length ? p.ing.map(i => `<b class="text-obsidian">${INGS[i].n}:</b> ${INGS[i].d}`).join('<br/>') : 'Long-wearing Korean pigment with a feather-light finish.'],
+          ['How to Use', 'After cleansing and toning, pat gently onto skin morning and night. Finish with SPF50+ during the day.'],
+          ['Delivery', 'Islandwide tracked courier in 1 to 3 working days. Delivery Rs 400, free over Rs 10,000.']
+        ];
+
+        return `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          <div class="md:col-span-6">
+            <div class="aspect-square rounded-[28px] bg-alabaster flex items-center justify-center p-8 relative border border-hairline">
+              ${views[pdp.img]}
+            </div>
+            <div class="flex gap-3 mt-3">
+              ${views.map((_, i) => `<button data-act="pimg" data-i="${i}" class="w-16 h-16 p-2 rounded-2xl bg-alabaster border-2 flex items-center justify-center ${i === pdp.img ? 'border-sakura' : 'border-transparent'}">${bottleSvg(p, col, 'h-11 w-auto ' + (i === 1 ? '-rotate-12' : ''))}</button>`).join('')}
+            </div>
+          </div>
+          <div class="md:col-span-6">
+            <a href="#/shop?brand=${encodeURIComponent(p.brand)}" class="text-xs uppercase tracking-[0.18em] font-bold text-sakura">${esc(p.brand)}</a>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-obsidian mt-1">${esc(p.name)}</h1>
+            <div class="flex items-baseline gap-3 mt-4"><span class="text-2xl font-extrabold">${rs(p.price)}</span>${off ? `<span class="text-sm text-slatecool line-through">${rs(p.label)}</span>` : ''}</div>
+            ${p.shades ? `<div class="mt-5"><div class="text-xs font-bold mb-2">Shade: <span class="text-slatecool font-medium">${esc(s.n)}</span></div><div class="flex flex-wrap gap-2.5">${p.shades.map((sh, i) => `<button data-act="psh" data-i="${i}" aria-label="${esc(sh.n)}${sh.s <= 0 ? ', sold out' : ''}" class="relative w-10 h-10 rounded-full border-2 border-white ${i === pdp.sh ? 'ring-2 ring-sakura scale-110' : 'ring-1 ring-hairline'} ${sh.s <= 0 ? 'shade-oos opacity-70' : ''}" style="background:${sh.h}"></button>`).join('')}</div></div>` : ''}
+            <div class="flex items-center gap-2 text-xs font-bold mt-5"><span class="w-2.5 h-2.5 rounded-full ${out ? 'bg-slatecool' : stock <= 5 ? 'bg-amber-500' : 'bg-emerald-500'}"></span>${out ? 'Sold Out' : stock <= 5 ? `Only ${stock} left` : 'In Stock'} <span class="font-medium text-slatecool">· live from the KYGA store</span></div>
+            ${out ? `<div class="mt-5 p-4 rounded-2xl bg-alabaster border border-hairline"><div class="text-xs font-bold mb-2">WhatsApp Restock Alert</div><div class="flex gap-2"><input id="notify-phone" type="tel" placeholder="07X XXX XXXX" class="flex-1 h-10 px-4 rounded-full bg-white border border-hairline text-xs" /><button data-act="notify" class="px-5 h-10 rounded-full bg-obsidian text-white text-xs font-bold">Notify Me</button></div></div>`
+              : `<div class="flex gap-2.5 mt-6"><div class="flex items-center rounded-full border border-hairline bg-white h-12 px-1"><button data-act="pq" data-d="-1" class="w-9 h-9 font-bold">−</button><span class="w-7 text-center text-sm font-bold">${pdp.qty}</span><button data-act="pq" data-d="1" data-max="${stock}" class="w-9 h-9 font-bold">+</button></div><button data-act="padd" class="flex-1 h-12 rounded-full bg-sakura text-white text-sm font-bold hover:bg-sakuraDark transition shadow-sakura">Add to Bag · ${rs(p.price * pdp.qty)}</button></div>
+                 <button data-act="wa" data-msg="Hi KYGA, I would like ${esc(p.name)}${s ? ' ('+esc(s.n)+')' : ''} x ${pdp.qty}" class="w-full mt-2.5 h-11 rounded-full bg-emerald-600/10 text-emerald-700 text-xs font-bold hover:bg-emerald-600 hover:text-white transition">Order on WhatsApp</button>`}
+            ${compact ? `<div class="mt-4"><a href="#/product/${p.id}" class="text-xs font-bold text-sakura underline">Full Details →</a></div>` : `
+              <div class="mt-6 p-4 rounded-2xl bg-alabaster border border-hairline flex flex-wrap items-center gap-3 text-xs"><span class="font-bold">Delivery to:</span><select id="eta-select" class="h-9 px-3 rounded-full bg-white border border-hairline font-bold">${DISTRICTS.map(d => `<option>${d}</option>`).join('')}</select><span id="eta-text" class="text-slatecool">${etaText('Colombo')}</span></div>
+              <div class="flex gap-2 mt-6 border-b border-hairline pb-3">${tabs.map((t, i) => `<button data-act="ptab" data-i="${i}" class="px-4 py-1.5 rounded-full text-xs font-bold ${i === pdp.tab ? 'bg-obsidian text-white' : 'text-slatecool hover:bg-alabaster'}">${t[0]}</button>`).join('')}</div>
+              <div class="pt-4 text-xs sm:text-sm text-slatecool leading-relaxed">${tabs[pdp.tab][1]}</div>`}
+          </div>
+        </div>`;
+      }
+
+      function pageProduct(id) {
+        const p = byId(id); if (!p) return go('#/shop');
+        pdp = { id: p.id, img: 0, sh: p.shades ? Math.max(0, p.shades.findIndex(s => s.s > 0)) : 0, qty: 1, tab: 0 };
+        const rel = PRODUCTS.filter(x => x.id !== p.id && x.cat === p.cat).slice(0, 4);
+        $('#app').innerHTML = `<section class="py-10 px-4 sm:px-6 lg:px-8"><div class="max-w-7xl mx-auto"><div class="text-xs text-slatecool mb-6"><a href="#/" class="hover:text-sakura">Home</a> / <a href="#/shop?cat=${p.cat}" class="hover:text-sakura">${CATS[p.cat]}</a> / ${esc(p.name)}</div><div id="pdp-wrap">${pdpHtml(p)}</div></div></section>
+        <section class="py-14 px-4 sm:px-6 lg:px-8 bg-alabaster border-t border-hairline"><div class="max-w-7xl mx-auto"><h2 class="font-display text-3xl font-bold mb-8">You May Also Like</h2><div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">${rel.map(productCard).join('')}</div></div></section>`;
+        initObservers();
+      }
+
+      function redrawPdp() {
+        const p = byId(pdp.id), modal = $('#qv-modal.open'), el = modal ? $('#qv-body') : $('#pdp-wrap');
+        if (!el) return;
+        const d = $('#eta-select')?.value;
+        el.innerHTML = pdpHtml(p, !!modal);
+        if (d && $('#eta-select')) { $('#eta-select').value = d; $('#eta-text').textContent = etaText(d); }
+      }
+
+      function openQuickView(id) {
+        const p = byId(id); pdp = { id, img: 0, sh: p.shades ? Math.max(0, p.shades.findIndex(s => s.s > 0)) : 0, qty: 1, tab: 0 };
+        $('#qv-modal').innerHTML = `<div class="relative p-6 sm:p-8"><button data-act="close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-alabaster flex items-center justify-center z-10">✕</button><div id="qv-body">${pdpHtml(p, true)}</div></div>`;
+        $('#qv-modal').classList.add('open', 'opacity-100', 'pointer-events-auto', '-translate-y-1/2');
+        $('#qv-modal').classList.remove('opacity-0', 'pointer-events-none', '-translate-y-[46%]');
+        showOverlay();
+      }
+
+      /* --- Bag & Totals --- */
+      function calcTotals() {
+        const sub = cart.reduce((a, l) => a + byId(l.id).price * l.qty, 0);
+        const perStep = STEPS.map(([k]) => cart.map(l => byId(l.id)).find(p => p.step === k));
+        const save = perStep.every(Boolean) ? perStep.reduce((a, p) => a + p.price, 0) * ROUTINE_OFF : 0;
+        const after = sub - save, del = !cart.length || after >= FREE_OVER ? 0 : DELIVERY;
+        return { sub, save, del, total: after + del, count: cart.reduce((a, l) => a + l.qty, 0), after };
+      }
+
+      function addToBag(id, sh = -1, qty = 1, quiet = false, triggerBtn = null) {
+        const p = byId(id); if (p.shades && sh < 0) return openQuickView(id);
+        const max = p.shades ? p.shades[sh].s : p.stock, line = cart.find(x => x.id === id && x.sh === sh), have = line ? line.qty : 0;
+        if (have >= max) return toast('No more stock available');
+        if (have + qty > max) { qty = max - have; toast(`Only ${max} available, added ${qty}`); }
+        line ? line.qty += qty : cart.push({ id, sh, qty });
+        updateBadges(true);
+
+        // Tactile "Added ✓" button morph
+        if (triggerBtn) {
+          const orig = triggerBtn.innerHTML;
+          triggerBtn.classList.add('!bg-emerald-600', '!text-white');
+          triggerBtn.innerHTML = 'Added ✓';
+          setTimeout(() => {
+            triggerBtn.classList.remove('!bg-emerald-600', '!text-white');
+            triggerBtn.innerHTML = orig;
+          }, 900);
+        }
+        if (!quiet) { setTimeout(() => { closeAll(); openBag(); }, triggerBtn ? 350 : 0); }
+      }
+
+      function renderBag() {
+        const t = calcTotals(), left = Math.max(0, FREE_OVER - t.after), pct = Math.min(100, (t.after / FREE_OVER) * 100);
+        $('#bag-drawer').innerHTML = `
+          <div class="p-5 border-b border-hairline flex items-center justify-between"><h3 class="font-display text-xl font-bold">Your Bag (${t.count})</h3><button data-act="close" class="w-9 h-9 rounded-full hover:bg-alabaster">✕</button></div>
+          <div class="flex-1 overflow-y-auto p-5">
+            ${cart.length ? `
+              <div class="p-3.5 rounded-2xl bg-alabaster border border-hairline mb-5">
+                <div class="text-xs font-bold">${left > 0 ? `Add <span class="text-sakura">${rs(left)}</span> more for free delivery` : 'Free Islandwide Delivery Unlocked ✦'}</div>
+                <div class="h-1.5 rounded-full bg-hairline mt-2 overflow-hidden"><div class="h-full bg-sakura transition-all duration-500 rounded-full" style="width:${pct}%"></div></div>
+              </div>
+              <div class="divide-y divide-hairline">${cart.map((l, i) => {
+                const p = byId(l.id), s = l.sh >= 0 ? p.shades[l.sh] : null, max = s ? s.s : p.stock;
+                return `<div class="py-4 flex gap-3.5 items-center"><div class="w-16 h-16 rounded-2xl bg-alabaster shrink-0 flex items-center justify-center p-1.5">${bottleSvg(p, s && s.h, 'h-12 w-auto')}</div>
+                  <div class="flex-1 min-w-0"><div class="text-xs font-bold truncate">${esc(p.name)}</div><div class="text-[11px] text-slatecool">${esc(p.brand)}${s ? ' · ' + esc(s.n) : ''}</div>
+                  <div class="flex items-center gap-3 mt-2"><div class="inline-flex items-center rounded-full border border-hairline h-7 px-1"><button data-act="bq" data-i="${i}" data-d="-1" class="w-6 h-6 text-xs font-bold">−</button><span class="w-5 text-center text-xs font-bold">${l.qty}</span><button data-act="bq" data-i="${i}" data-d="1" data-max="${max}" class="w-6 h-6 text-xs font-bold">+</button></div><button data-act="bq" data-i="${i}" data-d="-999" class="text-[11px] text-slatecool underline">Remove</button></div></div>
+                  <div class="text-xs font-extrabold">${rs(p.price * l.qty)}</div></div>`;
+              }).join('')}</div>`
+            : `<div class="text-center py-20"><p class="font-display text-2xl font-bold mb-2">Your bag is empty</p><a href="#/shop" class="inline-block mt-3 px-6 py-3 rounded-full bg-obsidian text-white text-xs font-bold">Start Shopping</a></div>`}
+          </div>
+          ${cart.length ? `<div class="p-5 border-t border-hairline space-y-2 text-xs">
+            <div class="flex justify-between text-slatecool"><span>Subtotal</span><span class="font-bold text-obsidian">${rs(t.sub)}</span></div>
+            ${t.save ? `<div class="flex justify-between text-sakura font-bold"><span>5-Step Routine (10% off)</span><span>− ${rs(t.save)}</span></div>` : ''}
+            <div class="flex justify-between text-slatecool"><span>Delivery</span><span class="font-bold text-obsidian">${t.del ? rs(t.del) : 'Free'}</span></div>
+            <div class="flex justify-between text-base font-extrabold text-obsidian pt-2 border-t border-hairline"><span>Total</span><span>${rs(t.total)}</span></div>
+            <a href="#/checkout" class="block w-full text-center py-3.5 rounded-full bg-sakura text-white text-xs font-bold uppercase tracking-wider hover:bg-sakuraDark mt-2">Checkout</a>
+          </div>` : ''}`;
+      }
+
+      function openBag() { renderBag(); $('#bag-drawer').classList.remove('translate-x-full'); showOverlay(); }
+      function updateBadges(bounce = false) {
+        const c = calcTotals().count;
+        $('#bag-badge').hidden = !c; $('#bag-badge').textContent = c;
+        if (bounce && c) { $('#bag-badge').classList.remove('badge-bounce'); void $('#bag-badge').offsetWidth; $('#bag-badge').classList.add('badge-bounce'); }
+        $('#wish-badge').hidden = !wish.size; $('#wish-badge').textContent = wish.size;
+      }
+      function showOverlay() { $('#overlay').classList.remove('opacity-0', 'pointer-events-none'); }
+      function closeAll() {
+        $('#overlay').classList.add('opacity-0', 'pointer-events-none');
+        $('#bag-drawer').classList.add('translate-x-full');
+        $('#mobile-nav').classList.add('-translate-x-full');
+        $('#qv-modal').classList.remove('open', 'opacity-100', 'pointer-events-auto', '-translate-y-1/2');
+        $('#qv-modal').classList.add('opacity-0', 'pointer-events-none', '-translate-y-[46%]');
+        if ($('#shop-filters')) $('#shop-filters').classList.add('translate-y-full');
+      }
+
+      /* --- Checkout, Track, Wholesale, Small Pages --- */
+      function validate(f, rules) {
+        let ok = true;
+        rules.forEach(([k, fn]) => {
+          const good = fn(f[k].value.trim());
+          f[k].classList.toggle('border-sakura', !good);
+          const er = f[k].parentElement.querySelector('.er');
+          if (er) er.classList.toggle('hidden', good);
+          if (!good) ok = false;
+        });
+        return ok;
+      }
+
+      function pageCheckout() {
+        if (!cart.length) { $('#app').innerHTML = `<section class="py-24 text-center"><h1 class="font-display text-3xl font-bold mb-4">Your bag is empty</h1><a href="#/shop" class="px-6 py-3 rounded-full bg-obsidian text-white text-xs font-bold">Shop Now</a></section>`; return; }
+        const t = calcTotals();
+        $('#app').innerHTML = `<section class="py-12 px-4 sm:px-6 lg:px-8"><div class="max-w-5xl mx-auto"><h1 class="font-display text-4xl font-extrabold mb-8">Guest Checkout</h1>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8"><form id="cof" novalidate class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-hairline space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label class="text-xs font-bold block mb-1">Full Name</label><input name="name" class="w-full h-11 px-4 rounded-xl bg-alabaster border border-hairline text-sm" /><span class="er hidden text-[11px] text-sakura font-bold">Required</span></div>
+              <div><label class="text-xs font-bold block mb-1">Mobile Number</label><input name="phone" type="tel" placeholder="07X XXX XXXX" class="w-full h-11 px-4 rounded-xl bg-alabaster border border-hairline text-sm" /><span class="er hidden text-[11px] text-sakura font-bold">Valid 07X number required</span></div>
+            </div>
+            <div><label class="text-xs font-bold block mb-1">Address</label><textarea name="addr" rows="2" class="w-full p-3 rounded-xl bg-alabaster border border-hairline text-sm"></textarea><span class="er hidden text-[11px] text-sakura font-bold">Required</span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div><label class="text-xs font-bold block mb-1">City</label><input name="city" class="w-full h-11 px-4 rounded-xl bg-alabaster border border-hairline text-sm" /><span class="er hidden text-[11px] text-sakura font-bold">Required</span></div>
+              <div><label class="text-xs font-bold block mb-1">District</label><select name="dist" class="w-full h-11 px-4 rounded-xl bg-alabaster border border-hairline text-sm"><option value="">Choose</option>${DISTRICTS.map(d=>`<option>${d}</option>`).join('')}</select><span class="er hidden text-[11px] text-sakura font-bold">Required</span></div>
+            </div>
+            <div><label class="text-xs font-bold block mb-1">Note for us (optional)</label><input name="note" placeholder="For example, call after 5 pm" class="w-full h-11 px-4 rounded-xl bg-alabaster border border-hairline text-sm" /></div>
+            <div id="pay-opts" class="space-y-2 pt-2"><label class="flex gap-3 p-3.5 rounded-2xl border border-sakura bg-sakura/5 cursor-pointer"><input type="radio" name="pay" value="cod" checked class="accent-sakura mt-1" /><div><b class="text-sm">Cash on Delivery</b><div class="text-xs text-slatecool">Pay courier on arrival</div></div></label>
+            <label class="flex gap-3 p-3.5 rounded-2xl border border-hairline cursor-pointer"><input type="radio" name="pay" value="bank" class="accent-sakura mt-1" /><div><b class="text-sm">Bank Transfer</b><div class="text-xs text-slatecool">Upload slip after ordering. We send once it is checked.</div></div></label></div>
+            <p class="text-xs text-slatecool">No account needed. We call you to confirm every order before sending.</p>
+            <button class="w-full h-12 rounded-full bg-sakura text-white text-sm font-bold shadow-sakura">Place Order · ${rs(t.total)}</button>
+          </form>
+          <div class="lg:col-span-5 bg-alabaster rounded-3xl p-6 border border-hairline h-fit"><h3 class="font-display text-xl font-bold mb-4">Order Summary</h3>
+            <div class="divide-y divide-hairline mb-4">${cart.map(l => { const p = byId(l.id), s = l.sh >= 0 ? p.shades[l.sh] : null; return `<div class="py-3 flex gap-3 items-center"><div class="w-12 h-12 rounded-xl bg-white shrink-0 flex items-center justify-center p-1">${bottleSvg(p, s && s.h, 'h-10 w-auto')}</div><div class="flex-1 min-w-0"><div class="text-xs font-bold truncate">${esc(p.name)}</div><div class="text-[11px] text-slatecool">${s ? esc(s.n) + ' · ' : ''}Qty ${l.qty}</div></div><div class="text-xs font-extrabold">${rs(p.price * l.qty)}</div></div>`; }).join('')}</div>
+            <div class="space-y-2 text-xs"><div class="flex justify-between"><span>Items (${t.count})</span><b>${rs(t.sub)}</b></div>${t.save?`<div class="flex justify-between text-sakura"><span>Routine Saving</span><b>− ${rs(t.save)}</b></div>`:''}<div class="flex justify-between"><span>Delivery</span><b>${t.del?rs(t.del):'Free'}</b></div><div class="flex justify-between text-base font-extrabold pt-2 border-t border-hairline"><span>Total</span><span>${rs(t.total)}</span></div></div>
+          </div></div></div></section>`;
+        $('#pay-opts').onchange = e => $$('#pay-opts label').forEach(l => {
+          const on = l.contains(e.target);
+          l.classList.toggle('border-sakura', on); l.classList.toggle('bg-sakura/5', on); l.classList.toggle('border-hairline', !on);
+        });
+        $('#cof').onsubmit = e => {
+          e.preventDefault(); const f = e.target;
+          if (!validate(f, [['name',v=>v.length>1],['phone',phoneOk],['addr',v=>v.length>4],['city',v=>v.length>1],['dist',v=>!!v]])) return;
+          const d = new Date(), ymd = String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+          lastOrder = { no:`WEB-${ymd}-${100+Math.floor(Math.random()*900)}`, name:f.name.value.trim(), phone:f.phone.value.trim(), pay:f.pay.value, total:calcTotals().total, items:calcTotals().count };
+          cart = []; updateBadges();
+          $('#app').innerHTML = `<section class="py-16 px-4"><div class="max-w-md mx-auto bg-white rounded-3xl p-8 border border-hairline text-center shadow-glass spring-in"><div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-4 text-2xl font-bold">✓</div><h1 class="font-display text-3xl font-bold">Thank You, ${esc(lastOrder.name.split(' ')[0])}</h1><p class="text-sm text-slatecool mt-2">Order <b>${lastOrder.no}</b> placed (${rs(lastOrder.total)}).</p><p class="text-sm text-slatecool mt-2">We will call <b class="text-obsidian">${esc(lastOrder.phone)}</b> to confirm. ${lastOrder.pay==='bank'?'Please upload your bank slip below.':'Pay the courier when it arrives.'}</p>${lastOrder.pay==='bank'?`<label for="slip" class="block text-left text-xs font-bold mt-5 mb-1">Bank slip (photo or PDF)</label><input id="slip" type="file" accept="image/*,.pdf" class="w-full text-xs" />`:''}<p class="text-[11px] text-slatecool mt-5">In the real system this order goes to GPoS Web Orders. Staff confirm it and bill it in the POS as a courier order.</p><div class="flex justify-center gap-3 mt-6"><a href="#/track/${lastOrder.no}" class="px-6 py-2.5 rounded-full bg-sakura text-white text-xs font-bold">Track Order</a><a href="#/" class="px-6 py-2.5 rounded-full border border-hairline text-xs font-bold">Home</a></div></div></section>`;
+          if ($('#slip')) $('#slip').onchange = () => toast('Slip attached (prototype)');
+        };
+      }
+
+      function pageTrack(no) {
+        const o = lastOrder && (!no || no === lastOrder.no) ? lastOrder : (no ? { no, demo: 1 } : null);
+        const steps = [['Order Placed','Received by KYGA'],['Confirmed','Verified via phone'],['With Courier','Tracking FD-2603-1187 (sample)'],['Delivered','Arrived safely']];
+        const at = o ? (o.demo ? 2 : 0) : -1;
+        $('#app').innerHTML = `<section class="py-14 px-4"><div class="max-w-4xl mx-auto"><h1 class="font-display text-4xl font-extrabold mb-8">Track My Order</h1><div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <form id="trf" class="md:col-span-5 bg-white rounded-3xl p-6 border border-hairline space-y-4"><div><label for="tno" class="text-xs font-bold block mb-1">Order number</label><input id="tno" value="${o?esc(o.no):''}" placeholder="WEB-261221-512" class="w-full h-11 px-4 rounded-xl bg-alabaster border border-hairline text-sm uppercase font-bold" /></div><div><label for="tph" class="text-xs font-bold block mb-1">Mobile number used</label><input id="tph" type="tel" inputmode="tel" value="${o&&o.phone?esc(o.phone):''}" placeholder="07X XXX XXXX" class="w-full h-11 px-4 rounded-xl bg-alabaster border border-hairline text-sm" /></div><button class="w-full h-11 rounded-full bg-obsidian text-white text-xs font-bold">Track</button></form>
+          <div class="md:col-span-7 bg-white rounded-3xl p-6 border border-hairline">${o ? `<h3 class="font-display text-xl font-bold mb-5">${esc(o.no)}</h3><div class="space-y-5">${steps.map((s,i)=>`<div class="flex gap-4 items-start"><div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border-2 ${i<=at?'bg-sakura border-sakura text-white':i===at+1?'border-sakura text-sakura':'border-hairline text-slatecool'}">${i<=at?'✓':i+1}</div><div><b class="text-sm">${s[0]}</b><div class="text-xs text-slatecool">${s[1]}</div></div></div>`).join('')}</div>` : '<p class="text-sm text-slatecool text-center py-10">Enter any order number (e.g. WEB-261221-512) to track.</p>'}</div></div></div></section>`;
+        $('#trf').onsubmit = e => { e.preventDefault(); const v = $('#tno').value.trim().toUpperCase(); if (v) go('#/track/' + encodeURIComponent(v)); };
+      }
+
+      function pageWholesale() {
+        $('#app').innerHTML = `<section class="bg-midnight text-white py-16 px-4"><div class="max-w-4xl mx-auto"><h1 class="font-display text-4xl sm:text-5xl font-bold">Stock KYGA in Your Shop or Salon</h1><p class="text-sm text-white/65 mt-3">Request our latest Sri Lankan wholesale price list.</p></div></section>
+        <section class="py-14 px-4"><div class="max-w-xl mx-auto"><form id="wsf" novalidate class="bg-white rounded-3xl p-6 sm:p-8 border border-hairline space-y-4">
+          <div><label class="text-xs font-bold block mb-1">Business Name</label><input name="biz" class="w-full h-11 px-4 rounded-xl bg-alabaster border border-hairline text-sm" /><span class="er hidden text-[11px] text-sakura font-bold">Required</span></div>
+          <div><label class="text-xs font-bold block mb-1">Your Name</label><input name="name" class="w-full h-11 px-4 rounded-xl bg-alabaster border border-hairline text-sm" /><span class="er hidden text-[11px] text-sakura font-bold">Required</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div><label class="text-xs font-bold block mb-1">WhatsApp / Mobile</label><input name="phone" type="tel" inputmode="tel" placeholder="07X XXX XXXX" class="w-full h-11 px-4 rounded-xl bg-alabaster border border-hairline text-sm" /><span class="er hidden text-[11px] text-sakura font-bold">Valid mobile required</span></div>
+            <div><label class="text-xs font-bold block mb-1">City</label><input name="city" class="w-full h-11 px-4 rounded-xl bg-alabaster border border-hairline text-sm" /><span class="er hidden text-[11px] text-sakura font-bold">Required</span></div>
+          </div>
+          <div><label class="text-xs font-bold block mb-1">Type of Business</label><select name="type" class="w-full h-11 px-4 rounded-xl bg-alabaster border border-hairline text-sm"><option>Beauty / cosmetics shop</option><option>Pharmacy</option><option>Salon</option><option>Online seller</option><option>Other</option></select></div>
+          <div><label class="text-xs font-bold block mb-1">Brands or Products You Want (optional)</label><textarea name="msg" rows="3" placeholder="For example COSRX, sunscreens, lip tints" class="w-full p-3 rounded-xl bg-alabaster border border-hairline text-sm"></textarea></div>
+          <button class="w-full h-12 rounded-full bg-sakura text-white text-xs font-bold uppercase tracking-wider">Send Request</button>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="button" data-act="wa" data-msg="Hi KYGA, please send the wholesale price list" class="flex-1 h-11 rounded-full bg-emerald-600/10 text-emerald-700 text-xs font-bold hover:bg-emerald-600 hover:text-white transition">WhatsApp for Price List</button>
+            <button type="button" data-act="wa" data-msg="Calls the KYGA wholesale number" class="flex-1 h-11 rounded-full border border-hairline text-xs font-bold hover:border-obsidian transition">Call 077 555 0100 (sample)</button>
+          </div>
+          <p class="text-[11px] text-slatecool">In the real system this goes to GPoS as a wholesale enquiry for staff to call back.</p>
+        </form></div></section>`;
+        $('#wsf').onsubmit = e => { e.preventDefault(); const f = e.target; if (!validate(f, [['biz',v=>v.length>1],['name',v=>v.length>1],['phone',phoneOk],['city',v=>v.length>1]])) return; f.innerHTML = `<div class="py-8 text-center"><h3 class="font-display text-2xl font-bold">Request Sent ✓</h3><p class="text-xs text-slatecool mt-2">We will send the wholesale price list to <b>${esc(f.phone.value)}</b>.</p></div>`; };
+      }
+
+      function pageRoutine() { $('#app').innerHTML = `<section id="rt-section" class="py-16 px-4 sm:px-6 lg:px-8 bg-midnight"><div class="max-w-7xl mx-auto" id="rt-inner">${routineHtml()}</div></section>`; }
+      function pageAuth() { $('#app').innerHTML = `<section class="py-16 px-4 sm:px-6 lg:px-8 bg-alabaster"><div class="max-w-7xl mx-auto">${authHtml()}</div></section>`; }
+
+      /* =========================================================================
+         8. ROUTER & GLOBAL EVENT DELEGATION
+      ========================================================================= */
+      function go(h) { location.hash = h; }
+      function router() {
+        const [path, qs] = (location.hash || '#/').slice(1).split('?'), q = new URLSearchParams(qs || ''), parts = path.split('/').filter(Boolean);
+        clearInterval(heroTimer); closeAll();
+        ({ shop:()=>pageShop(q), product:()=>pageProduct(parts[1]), checkout:pageCheckout, track:()=>pageTrack(parts[1]&&decodeURIComponent(parts[1])), wholesale:pageWholesale, routine:pageRoutine, authentic:pageAuth }[parts[0]] || pageHome)();
+        $$('#desktop-nav a').forEach(a => { const on = a.getAttribute('href') === location.hash; a.classList.toggle('bg-sakura/10', on); a.classList.toggle('text-sakura', on); });
+        if (!(parts[0] === 'shop' && q.get('q'))) scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      let toastT;
+      function toast(m) {
+        const t = $('#toast'); t.textContent = m; t.classList.remove('opacity-0', 'translate-y-8'); t.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastT); toastT = setTimeout(() => { t.classList.add('opacity-0', 'translate-y-8'); t.classList.remove('opacity-100', 'translate-y-0'); }, 2600);
+      }
+
+      document.addEventListener('click', e => {
+        const moodBtn = e.target.closest('[data-mood]');
+        if (moodBtn) { setMood(moodBtn.dataset.mood); startHeroCycle(); return; }
+        const btn = e.target.closest('[data-act]'); if (!btn) return;
+        const a = btn.dataset.act, id = +btn.dataset.id;
+
+        ({
+          add: () => addToBag(id, btn.dataset.shade !== undefined ? +btn.dataset.shade : -1, 1, false, btn),
+          qv: () => openQuickView(id),
+          wish: () => {
+            wish.has(id) ? wish.delete(id) : wish.add(id);
+            const svg = btn.querySelector('svg');
+            if (svg) {
+              svg.classList.toggle('fill-sakura', wish.has(id));
+              svg.classList.toggle('stroke-sakura', wish.has(id));
+              svg.classList.toggle('fill-none', !wish.has(id));
+              btn.classList.remove('heart-pop'); void btn.offsetWidth; btn.classList.add('heart-pop');
+            }
+            updateBadges(); toast(wish.has(id) ? 'Saved to wishlist' : 'Removed from wishlist');
+          },
+          'card-swatch': () => { const p = byId(id), w = document.querySelector(`[data-bottle-wrap="${id}"]`); if (w) w.innerHTML = bottleSvg(p, btn.dataset.hex, 'h-4/5 w-auto drop-shadow-md scale-105 transition'); },
+          close: closeAll,
+          fopen: () => { $('#shop-filters').classList.remove('translate-y-full'); showOverlay(); },
+          fclose: closeAll,
+          'acc-toggle': () => {
+            const k = btn.dataset.k;
+            const item = btn.closest('.acc-item');
+            if (!item) return;
+            const isOpen = item.classList.toggle('acc-open');
+            isOpen ? openFilters.add(k) : openFilters.delete(k);
+          },
+          wa: () => toast('Opens WhatsApp: ' + btn.dataset.msg),
+          rprev: () => { routine[btn.dataset.k].i += stepOpts(btn.dataset.k).length - 1; $('#rt-inner').innerHTML = routineHtml(); },
+          rnext: () => { routine[btn.dataset.k].i++; $('#rt-inner').innerHTML = routineHtml(); },
+          rtog: () => { routine[btn.dataset.k].on = btn.checked; $('#rt-inner').innerHTML = routineHtml(); },
+          radd: () => { const ps = routinePicks(); ps.forEach(p => addToBag(p.id, -1, 1, true)); toast(`${ps.length} routine items added`); openBag(); },
+          sprod: () => { studio.id = id; studio.sh = Math.max(0, byId(id).shades.findIndex(s => s.s > 0)); $('#studio-inner').innerHTML = studioHtml(); },
+          sshade: () => { studio.sh = +btn.dataset.i; $('#studio-inner').innerHTML = studioHtml(); },
+          stone: () => { studio.tone = +btn.dataset.i; $('#studio-inner').innerHTML = studioHtml(); },
+          'sample-code': () => { $('#bcode').value = 'KY-2611-0457'; runBatchScan('KY-2611-0457'); },
+          pimg: () => { pdp.img = +btn.dataset.i; redrawPdp(); },
+          psh: () => { pdp.sh = +btn.dataset.i; pdp.qty = 1; redrawPdp(); },
+          pq: () => { const max = +(btn.dataset.max || 99); pdp.qty = Math.min(max, Math.max(1, pdp.qty + +btn.dataset.d)); if (+btn.dataset.d > 0 && pdp.qty === max) toast(`Only ${max} available`); redrawPdp(); },
+          ptab: () => { pdp.tab = +btn.dataset.i; redrawPdp(); },
+          padd: () => { const p = byId(pdp.id); addToBag(p.id, p.shades ? pdp.sh : -1, pdp.qty); },
+          notify: () => toast(phoneOk($('#notify-phone').value) ? 'WhatsApp restock alert saved (prototype)' : 'Enter a valid mobile like 077 123 4567'),
+          bq: () => { const i = +btn.dataset.i, l = cart[i], max = +(btn.dataset.max || 99); l.qty += +btn.dataset.d; if (l.qty > max) { l.qty = max; toast(`Only ${max} available`); } if (l.qty <= 0) cart.splice(i, 1); updateBadges(); renderBag(); }
+        }[a] || (() => {}))();
+      });
+
+      document.addEventListener('change', e => { if (e.target.id === 'eta-select') $('#eta-text').textContent = etaText(e.target.value); });
+      document.addEventListener('submit', e => { if (e.target.id === 'auth-form') { e.preventDefault(); runBatchScan($('#bcode').value); } });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+      $('#overlay').onclick = closeAll;
+      $('#burger').onclick = () => { $('#mobile-nav').classList.remove('-translate-x-full'); showOverlay(); };
+      $('#bag-toggle').onclick = openBag;
+      $('#search-toggle').onclick = () => { $('#search-bar').classList.toggle('hidden'); if (!$('#search-bar').classList.contains('hidden')) $('#search-input').focus(); };
+      let st; $('#search-input').oninput = e => { clearTimeout(st); const v = e.target.value.trim(); st = setTimeout(() => { if (v.length >= 2) { history.replaceState(null, '', '#/shop?q=' + encodeURIComponent(v)); router(); } }, 250); };
+      $('#wa-float').onclick = () => toast('Opens WhatsApp chat with KYGA Skin Lab');
+      $('#footer-join').onclick = () => toast(phoneOk($('#footer-phone').value) ? 'Subscribed to WhatsApp drops (prototype)' : 'Enter a valid mobile like 077 123 4567');
+
+      window.addEventListener('hashchange', router);
+      renderNav(); updateBadges(); router();
+    })();
+  </script>
+</body>
+</html>
